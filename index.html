@@ -171,6 +171,14 @@ body { font-family: 'Rubik', -apple-system, BlinkMacSystemFont, 'Segoe UI', Aria
 .lp3-needs .lp3-feature { text-align: center; }
 .lp3-needs .lp3-feature-icon { margin-inline: auto; }
 @media (max-width: 760px) { .lp3-needs { grid-template-columns: 1fr; } }
+/* testimonials: real words from families, on the same paper notes as "what you need" */
+.lp3-quotes { grid-template-columns: repeat(2, 1fr); max-width: 820px; margin: 0 auto; }
+.lp3-quote { margin: 0; }
+@media (max-width: 760px) { .lp3-quotes { grid-template-columns: 1fr; } }
+.lp3-quote .lp3-quote__mark { display: block; height: 30px; font-size: 64px; line-height: 1; font-weight: 900; color: var(--orange); }
+.lp3-quote .lp3-quote__text { font-size: 18px; line-height: 1.75; color: var(--dk); margin: 0; }
+.lp3-quote .lp3-quote__by { margin-top: auto; padding-top: 18px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-weight: 800; color: var(--dk); }
+.lp3-quote .lp3-quote__tag { font-size: 13px; font-weight: 800; padding: 3px 12px; border-radius: 999px; background: color-mix(in srgb, var(--gc) 16%, transparent); color: color-mix(in srgb, var(--gc) 80%, #000); }
 
 /* ---------- steps (plain, from the original) ---------- */
 .lp3-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
@@ -777,6 +785,23 @@ body { font-family: 'Rubik', -apple-system, BlinkMacSystemFont, 'Segoe UI', Aria
     </div>
   </section>
 
+
+  <section class="lp3-section lp3-section--divider" id="quotes">
+    <span class="lp3-kicker reveal">משפחות מספרות</span>
+    <h2 class="lp3-h2 reveal reveal-d1">מה אומרים עלינו</h2>
+    <div class="lp3-features lp3-quotes">
+      <figure class="lp3-feature lp3-quote reveal-slide-l">
+        <span class="lp3-quote__mark" aria-hidden="true">&#8221;</span>
+        <blockquote class="lp3-quote__text">ממליצה לכן ביותר!!!🤩<br>משחקים מוצלחים במיוחד ששיחקנו בנופש המשפחתי!!!!<br>חוויה אדירה לכולם!!!🥰<br>אהבתי במיוחד את אנדרלמוסיה, אבל כולם שווים ביותר!!!!</blockquote>
+        <figcaption class="lp3-quote__by">ר. ד <span class="lp3-quote__tag" style="--gc:#2FA98A">אנדרלמוסיה</span></figcaption>
+      </figure>
+      <figure class="lp3-feature lp3-quote reveal-slide-r">
+        <span class="lp3-quote__mark" aria-hidden="true">&#8221;</span>
+        <blockquote class="lp3-quote__text">תקשיבי!<br>רעיון מקסים!!<br>ומחירים סבירים כל כך, שאנשים לא יחשבו פעמיים!!<br>מאחלת לך המוןןן הצלחה!!</blockquote>
+        <figcaption class="lp3-quote__by">ה.ק</figcaption>
+      </figure>
+    </div>
+  </section>
 
   <section class="lp3-section lp3-section--divider lp3-imagine">
     <h2 class="lp3-h2 reveal reveal-d1">תארו לכם...</h2>
