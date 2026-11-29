@@ -382,6 +382,96 @@ body { font-family: 'Rubik', -apple-system, BlinkMacSystemFont, 'Segoe UI', Aria
   }
   .lp3-game:hover, .lp3-feature:hover .lp3-feature-icon { transform: none; }
 }
+
+/* ---------- raffle (shown only between RAFFLE.start and RAFFLE.end) ---------- */
+[data-raffle][hidden] { display: none !important; }
+.lp3-raffle-banner { position: relative; z-index: 2; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px 14px;
+  padding: 8px 6vw; text-align: center; text-decoration: none; color: #fff; font-size: 15px; font-weight: 600; line-height: 1.5;
+  background: linear-gradient(97deg, #2e1742, #5a2f7e 50%, #7a45a3); border-bottom: 1px solid rgba(255,255,255,0.12); }
+.lp3-raffle-banner img { width: 64px; height: 37px; object-fit: cover; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,.35); flex: none; }
+.lp3-raffle-banner strong { font-weight: 800; }
+.lp3-raffle-banner__cta { font-size: 13.5px; font-weight: 800; color: #fff; background: var(--orange); border-radius: 999px; padding: 5px 14px; white-space: nowrap; }
+.lp3-raffle-banner:hover .lp3-raffle-banner__cta { background: var(--orange-deep); }
+.lp3-raffle-banner:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
+
+.lp3-raffle { max-width: 760px; margin: 0 auto; border-radius: 28px; overflow: hidden; background: var(--bg-panel);
+  border: 1px solid rgba(255,191,105,0.35); box-shadow: 0 30px 80px rgba(0,0,0,0.45), 0 0 0 6px rgba(255,191,105,0.06); }
+.lp3-raffle__hero { position: relative; aspect-ratio: 16 / 9; max-width: 100%; background: #2a1638; }
+.lp3-raffle__hero img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.lp3-raffle__hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(21,12,32,0) 38%, rgba(21,12,32,0.55) 62%, var(--bg-panel) 100%); }
+.lp3-raffle__badge { position: absolute; z-index: 1; top: 16px; right: 16px; background: var(--orange); color: #fff; font-weight: 800; font-size: 13px;
+  padding: 6px 14px; border-radius: 999px; box-shadow: 0 6px 18px rgba(255,106,33,0.45); }
+.lp3-raffle__title { position: absolute; z-index: 1; inset: auto 0 0 0; padding: 0 24px 6px; text-align: center; }
+.lp3-raffle__title h2 { font-family: var(--display); font-weight: 800; font-size: clamp(26px, 5vw, 40px); line-height: 1.2; margin: 0 0 6px; color: #fff; text-wrap: balance; text-shadow: 0 2px 14px rgba(0,0,0,0.5); }
+.lp3-raffle__title p { margin: 0; font-size: clamp(15px, 2.4vw, 18px); color: #f3e8fb; font-weight: 600; text-shadow: 0 1px 8px rgba(0,0,0,0.6); }
+.lp3-raffle__body { padding: 22px clamp(18px, 5vw, 40px) 30px; display: grid; gap: 22px; text-align: center; }
+
+.lp3-raffle__prizes { list-style: none; padding: 0; margin: 0; display: flex; align-items: stretch; justify-content: center; gap: 8px; flex-wrap: wrap; }
+.lp3-raffle__prizes li { flex: 1 1 140px; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 14px 10px; border-radius: 16px;
+  background: rgba(255,255,255,0.05); border: 1px solid var(--line); font-weight: 700; font-size: 15px; line-height: 1.35; }
+.lp3-raffle__prizes span { font-size: 30px; line-height: 1; }
+.lp3-raffle__plus { flex: 0 0 auto !important; padding: 0 !important; background: none !important; border: 0 !important; justify-content: center; color: var(--orange); font-size: 24px !important; font-weight: 800; }
+
+.lp3-raffle__eq { display: flex; align-items: stretch; justify-content: center; gap: 0; margin: 0 auto; max-width: 560px; width: 100%; }
+.lp3-raffle__eq > div { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 16px 12px;
+  border-radius: 18px; font-family: var(--display); font-weight: 800; font-size: clamp(15px, 2.6vw, 19px); line-height: 1.3; }
+.lp3-raffle__eq > div span { font-size: 30px; line-height: 1; }
+.lp3-raffle__eq-a { background: rgba(255,255,255,0.06); border: 1px solid var(--line); color: var(--ink); }
+.lp3-raffle__eq-b { background: rgba(255,106,33,0.12); border: 2px dashed var(--orange); color: #ffd9a1; }
+.lp3-raffle__eq b { flex: none; align-self: center; width: 46px; height: 46px; margin: 0 -8px; z-index: 1; display: grid; place-items: center; border-radius: 50%;
+  background: var(--orange); color: #fff; font-size: 26px; font-weight: 800; box-shadow: 0 0 0 5px var(--bg-panel), 0 6px 16px rgba(255,106,33,0.4); }
+
+.lp3-raffle__clock { display: grid; gap: 10px; }
+.lp3-raffle__clock p { margin: 0; color: var(--muted-soft); font-size: 15px; line-height: 1.6; }
+.lp3-raffle__clock p b { color: var(--ink); }
+.lp3-raffle__count { display: flex; justify-content: center; gap: 8px; direction: rtl; }
+.lp3-raffle__count div { min-width: 68px; padding: 10px 6px 8px; border-radius: 12px; background: rgba(255,255,255,0.06); border: 1px solid var(--line); }
+.lp3-raffle__count b { display: block; font-family: var(--display); font-size: 26px; font-weight: 800; color: #ffd9a1; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.lp3-raffle__count small { font-size: 12px; color: var(--muted); }
+
+.lp3-raffle__more { display: flex; align-items: center; gap: 14px; text-align: right; padding: 16px 18px; border-radius: 16px;
+  background: rgba(134,84,173,0.18); border: 1px solid rgba(195,177,214,0.28); }
+.lp3-raffle__more > span { font-size: 30px; flex: none; }
+.lp3-raffle__more div { display: grid; gap: 2px; font-size: 15px; line-height: 1.6; color: var(--muted-soft); }
+.lp3-raffle__more b { color: var(--ink); font-size: 16.5px; }
+.lp3-raffle__more a { color: #ffd9a1; font-weight: 700; }
+.lp3-raffle__bonus { display: grid; gap: 14px; padding: 22px 20px; border-radius: 18px; border: 2px dashed rgba(255,191,105,0.6); background: rgba(255,191,105,0.07); }
+.lp3-raffle__bonus h3 { margin: 0; font-family: var(--display); font-size: 22px; font-weight: 800; color: #ffd9a1; }
+.lp3-raffle__bonus p { margin: 0; font-size: 15px; color: var(--muted-soft); line-height: 1.6; }
+.lp3-raffle__bonus ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+.lp3-raffle__bonus li { flex: 1 1 200px; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 12px 14px; border-radius: 14px; background: rgba(255,255,255,0.06); border: 1px solid var(--line); font-size: 15.5px; font-weight: 700; color: var(--ink); }
+.lp3-raffle__bonus li span { font-size: 24px; }
+.lp3-raffle__bonus li b { color: #ffd9a1; font-family: var(--display); font-size: 19px; }
+.lp3-raffle__bonus .lp3-raffle__bonus-prize { color: var(--ink); font-weight: 700; }
+.lp3-raffle__bonus .lp3-btn { justify-self: center; }
+.lp3-raffle__bonus small { font-size: 12.5px; color: var(--muted); }
+.lp3-raffle__cta { justify-self: center; font-size: 17px; padding: 15px 30px; }
+.lp3-raffle__winner { margin: -6px 0 0; font-weight: 700; color: var(--purple-soft); }
+.lp3-raffle__fine { margin: 0; font-size: 12px; color: var(--muted); line-height: 1.6; }
+.lp3-raffle__fine a { color: #ffd9a1; font-weight: 700; }
+.lp3-raffle-share { text-align: right; margin: 0 0 22px; display: grid; gap: 12px; }
+.lp3-raffle-share h3 { font-family: var(--display); font-size: 21px; font-weight: 800; margin: 0; color: #6b368e; line-height: 1.35; }
+.lp3-raffle-share p { margin: 0; font-size: 15px; line-height: 1.7; color: #24132f; }
+.lp3-raffle-share__wa { display: flex; align-items: center; justify-content: center; gap: 8px; background: #1f9d55; color: #fff; text-decoration: none;
+  font-weight: 800; font-size: 16px; padding: 14px 18px; border-radius: 12px; box-shadow: 0 4px 0 #136b39; }
+.lp3-raffle-share__wa:hover { background: #1a8a4a; }
+.lp3-raffle-share__wa:focus-visible, .lp3-raffle-share__copy:focus-visible { outline: 2px solid #24132f; outline-offset: 2px; }
+.lp3-raffle-share__label { font-weight: 800; font-size: 15px; color: #24132f; margin-top: 6px !important; }
+.lp3-raffle-share__msg { position: relative; background: #fff; border: 2px dashed #b9a2d1; border-radius: 14px 14px 14px 4px; padding: 16px 18px 14px; }
+.lp3-raffle-share__msg div { white-space: pre-line; font-size: 15px; line-height: 1.7; color: #24132f; }
+.lp3-raffle-share__msg .lnk { direction: ltr; unicode-bidi: isolate; color: #6b368e; font-weight: 700; word-break: break-all; }
+.lp3-raffle-share__copy { margin-top: 12px; width: 100%; border: 0; border-radius: 10px; padding: 11px 14px; background: #6b368e; color: #fff; font: 800 15px var(--body); cursor: pointer; }
+.lp3-raffle-share__copy:hover { background: #5a2c78; }
+#refer-wa[hidden] { display: none !important; }
+.lp3-raffle-note { font-size: 14px; font-weight: 800; color: #4a2066; background: #ffe6cf; border: 1px solid #ffb27a; border-radius: 12px; padding: 9px 12px; margin: 14px 0 0; text-align: center; line-height: 1.5; }
+@media (max-width: 480px) {
+  .lp3-raffle-banner img { display: none; }
+  .lp3-raffle__hero { aspect-ratio: 4 / 3; }
+  .lp3-raffle__plus { display: none !important; }
+  .lp3-raffle__prizes li { flex-basis: 100%; flex-direction: row; justify-content: center; }
+  .lp3-raffle__prizes span { font-size: 24px; }
+  .lp3-raffle__count div { min-width: 0; flex: 1; }
+}
 </style>
 <link rel="stylesheet" href="craft.css">
 </head>
@@ -433,6 +523,12 @@ body { font-family: 'Rubik', -apple-system, BlinkMacSystemFont, 'Segoe UI', Aria
     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8m0 1a1 1 0 0 1 1 -1h16a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-16a1 1 0 0 1 -1 -1z" /><path d="M12 8l0 13" /><path d="M19 12v7a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-7" /><path d="M7.5 8a2.5 2.5 0 0 1 0 -5a4.8 8 0 0 1 4.5 5a4.8 8 0 0 1 4.5 -5a2.5 2.5 0 0 1 0 5" /></svg>
     <span>מתנה מאיתנו: המשחק <strong>"במילים אחרות"</strong> — בחינם!</span>
     <span class="lp3-free-banner__cta">לקבלת המשחק ←</span>
+  </a>
+
+  <a href="#raffle" class="lp3-raffle-banner" data-raffle hidden>
+    <img src="images/raffle-gamenight-thumb.jpg" alt="" width="64" height="37">
+    <span>💜 <strong>המשפוחה מפנקת משפחה אחת!</strong> רוכשים משחק ונכנסים להגרלה על ערב משפחתי מפנק</span>
+    <span class="lp3-raffle-banner__cta">לפרטים ←</span>
   </a>
 
   <section class="lp3-hero">
@@ -721,6 +817,56 @@ body { font-family: 'Rubik', -apple-system, BlinkMacSystemFont, 'Segoe UI', Aria
     </div>
   </section>
 
+  <section class="lp3-section lp3-section--divider" id="raffle" data-raffle hidden>
+    <div class="lp3-raffle reveal-scale">
+      <div class="lp3-raffle__hero">
+        <img src="images/raffle-gamenight.jpg" alt="ערב משחקים: משחק קופסה, פיצה חמה ושתייה" width="1200" height="686" loading="lazy">
+        <span class="lp3-raffle__badge">🎁 הגרלה לכבוד חנוכה</span>
+        <div class="lp3-raffle__title">
+          <h2>💜 המשפוחה מפנקת משפחה אחת!</h2>
+          <p>רוכשים משחק משפחתי ונכנסים להגרלה על ערב משפחתי מפנק</p>
+        </div>
+      </div>
+      <div class="lp3-raffle__body">
+        <ul class="lp3-raffle__prizes" aria-label="מה מקבלת המשפחה הזוכה">
+          <li><span aria-hidden="true">🎲</span>משחק קופסה לבחירתכם</li>
+          <li class="lp3-raffle__plus" aria-hidden="true">+</li>
+          <li><span aria-hidden="true">💜</span>משחק של המשפוחה</li>
+          <li class="lp3-raffle__plus" aria-hidden="true">+</li>
+          <li><span aria-hidden="true">🍕</span>פיצה ושתייה</li>
+        </ul>
+        <div class="lp3-raffle__eq" role="text" aria-label="כל משחק שנרכש = כרטיס אחד להגרלה!"><div class="lp3-raffle__eq-a"><span aria-hidden="true">🎲</span>כל משחק שנרכש</div><b aria-hidden="true">=</b><div class="lp3-raffle__eq-b"><span aria-hidden="true">🎟️</span>כרטיס אחד להגרלה!</div></div>
+        <div class="lp3-raffle__clock">
+          <p>עד <b>יום ראשון בלילה, כ״ו בכסלו</b> – נר שלישי של חנוכה.</p>
+          <div class="lp3-raffle__count" data-raffle-count aria-label="הזמן שנשאר עד סוף ההגרלה">
+            <div><b data-u="d">0</b><small>ימים</small></div>
+            <div><b data-u="h">0</b><small>שעות</small></div>
+            <div><b data-u="m">0</b><small>דקות</small></div>
+          </div>
+        </div>
+        <div class="lp3-raffle__more">
+          <span aria-hidden="true">🔗</span>
+          <div><b>רוצים להגדיל את הסיכויים?</b>
+          <span>שתפו את <a href="#refer">הקישור האישי שלכם</a>. כל רכישה דרכו מעניקה לכם כרטיס נוסף!</span></div>
+        </div>
+        <a href="#pricing" class="lp3-btn lp3-btn--primary lp3-raffle__cta">לרכישת משחק ולהשתתפות בהגרלה</a>
+        <p class="lp3-raffle__winner">הזוכה תוכרז ביום שני, כ״ז בכסלו ✨</p>
+        <div class="lp3-raffle__bonus">
+          <h3>עוד הזדמנות לזכות! 💜</h3>
+          <p>שתפו את הקישור האישי:</p>
+          <ul>
+            <li><span aria-hidden="true">👤</span>שיתוף אישי = <b>כניסה אחת</b></li>
+            <li><span aria-hidden="true">👥</span>שיתוף בקבוצה = <b>10 כניסות!</b></li>
+          </ul>
+          <p class="lp3-raffle__bonus-prize">🎁 הפרס: משחק דיגיטלי של המשפוחה לבחירת הזוכה.</p>
+          <a class="lp3-btn lp3-btn--primary" href="mailto:r.v3217796@gmail.com?subject=%D7%93%D7%99%D7%95%D7%95%D7%97%20%D7%A2%D7%9C%20%D7%A9%D7%99%D7%AA%D7%95%D7%A4%D7%99%D7%9D%20%E2%80%93%20%D7%94%D7%92%D7%A8%D7%9C%D7%AA%20%D7%94%D7%91%D7%95%D7%A0%D7%95%D7%A1&amp;body=%D7%94%D7%99%D7%99%21%0A%0A%D7%90%D7%A0%D7%99%20%D7%A8%D7%95%D7%A6%D7%94%20%D7%9C%D7%93%D7%95%D7%95%D7%97%20%D7%A2%D7%9C%20%D7%94%D7%A9%D7%99%D7%AA%D7%95%D7%A4%D7%99%D7%9D%20%D7%A9%D7%9C%D7%99%20%D7%95%D7%9C%D7%94%D7%99%D7%9B%D7%A0%D7%A1%20%D7%9C%D7%94%D7%92%D7%A8%D7%9C%D7%AA%20%D7%94%D7%91%D7%95%D7%A0%D7%95%D7%A1.%0A%0A%D7%A9%D7%9D%20%D7%9E%D7%9C%D7%90%3A%0A%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%A9%D7%99%D7%AA%D7%95%D7%A4%D7%99%D7%9D%20%D7%90%D7%99%D7%A9%D7%99%D7%99%D7%9D%3A%0A%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%A9%D7%99%D7%AA%D7%95%D7%A4%D7%99%D7%9D%20%D7%91%D7%A7%D7%91%D7%95%D7%A6%D7%95%D7%AA%3A%0A%0A%D7%AA%D7%95%D7%93%D7%94%21">דיווח על שיתופים 💌</a>
+          <small>הכפתור פותח מייל מוכן אלינו. אין לכם קישור עדיין? <a href="#refer" style="color:#ffd9a1;font-weight:700">קבלו אותו כאן</a>.</small>
+        </div>
+        <p class="lp3-raffle__fine">ההגרלה למשתתפים מגיל 18 ומעלה. נספרות רכישות בתשלום בתקופת ההגרלה. המשחק החינמי ורכישה ששולמה כולה בזיכוי אינם נכנסים להגרלה. הזוכה תקבל הודעה במייל. <a href="takanon-hagrala.html">לתקנון המלא</a></p>
+      </div>
+    </div>
+  </section>
+
   <section class="lp3-section" id="pricing">
     <div class="lp3-pricing-card reveal-scale">
       <h2 class="lp3-pricing-title">אז איזה משחק הולך להיות אצלכם בערב המשפחתי?</h2>
@@ -768,6 +914,7 @@ body { font-family: 'Rubik', -apple-system, BlinkMacSystemFont, 'Segoe UI', Aria
         <li><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v5l3 2"/><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0"/></svg><span>מתחילים לשחק תוך כמה דקות</span></li>
         <li><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 17h2a2 2 0 0 0 2-2v-4a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h2"/><path d="M17 9V5a2 2 0 0 0-2-2H9a2 2 0 0 0-2 2v4"/><path d="M7 13h10v8H7z"/></svg><span>מדפיסים ומשחקים</span></li>
       </ul>
+      <p class="lp3-raffle-note" data-raffle hidden>🎟️ כל משחק שנרכש = כרטיס אחד להגרלה על ערב משפחתי מפנק!</p>
       <p class="lp3-pricing-note" id="pricing-note">מיד אחרי התשלום המשחק יישלח למייל שלכם — בלי סיסמה, פותחים ומשחקים.</p>
       <p class="lp3-pricing-contact">יש לכם שאלות? <a href="mailto:r.v3217796@gmail.com">r.v3217796@gmail.com</a></p>
     </div>
@@ -786,6 +933,7 @@ body { font-family: 'Rubik', -apple-system, BlinkMacSystemFont, 'Segoe UI', Aria
       <ul class="lp3-refer-perks">
         <li><b>10%</b><span>זיכוי לקניות באתר על כל קנייה דרך הקישור שלכם</span></li>
         <li><b>🎁</b><span>על כל 4 קניות דרך הקישור: משחק לבחירתכם במתנה</span></li>
+        <li data-raffle hidden><b>🎟️</b><span>עד כ״ו בכסלו: כל רכישה דרך הקישור שלכם מעניקה לכם כרטיס נוסף בהגרלה על ערב משפחתי מפנק</span></li>
       </ul>
       <div id="refer-form">
         <div class="lp3-pricing-email-wrap">
@@ -797,6 +945,17 @@ body { font-family: 'Rubik', -apple-system, BlinkMacSystemFont, 'Segoe UI', Aria
         <button type="button" id="refer-go" class="lp3-btn lp3-btn--primary lp3-btn--block">קבלו את הקישור שלי</button>
       </div>
       <div id="refer-done" hidden>
+      <div class="lp3-raffle-share" data-raffle hidden>
+        <h3>איזה כיף שהצטרפתם לתוכנית השותפים של המשפוחה! 😍</h3>
+        <p>הקישור האישי שלכם כבר מוכן, ועכשיו אפשר להפיץ אותו בקלות לחברים, למשפחה ולקבוצות.</p>
+        <p>כדי שיהיה לכם הכי פשוט, הכנו לכם הודעה מוכנה להעברה. כל מה שנותר לכם הוא להעתיק ולשלוח.</p>
+        <a class="lp3-raffle-share__wa" id="raffle-share-wa" href="#" target="_blank" rel="noopener">💬 שתפו את הקישור האישי שלכם</a>
+        <p class="lp3-raffle-share__label">והנה ההודעה המוכנה להעברה:</p>
+        <div class="lp3-raffle-share__msg">
+          <div id="raffle-share-text"></div>
+          <button type="button" class="lp3-raffle-share__copy" id="raffle-share-copy">העתקת ההודעה</button>
+        </div>
+      </div>
         <p class="lp3-pricing-label" style="text-align:right">הקישור האישי שלכם:</p>
         <div class="lp3-refer-link"><input type="text" id="refer-link" class="lp3-pricing-email" readonly aria-label="הקישור האישי שלכם"></div>
         <div class="lp3-refer-actions">
@@ -836,6 +995,10 @@ body { font-family: 'Rubik', -apple-system, BlinkMacSystemFont, 'Segoe UI', Aria
     var m = /[?&]ref=([A-Za-z0-9]{4,12})/.exec(window.location.search);
     if (!m) return;
     try { localStorage.setItem(REF_KEY, JSON.stringify({ code: m[1].toUpperCase(), at: Date.now() })); } catch (e) {}
+    /* Count the visit for the link owner, once a day per browser. */
+    var seen = m[1].toUpperCase() + '|' + new Date().toDateString();
+    try { if (localStorage.getItem('mishpoha-ref-seen') === seen) return; localStorage.setItem('mishpoha-ref-seen', seen); } catch (e) {}
+    try { fetch(AFF_BASE + 'visit', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ref: m[1] }), keepalive: true }).catch(function () {}); } catch (e) {}
   })();
   function currentRef() {
     try {
@@ -1249,5 +1412,51 @@ body { font-family: 'Rubik', -apple-system, BlinkMacSystemFont, 'Segoe UI', Aria
 </script>
 
 <script src="craft.js"></script>
+<script>
+/* Raffle notice: appears by itself between these dates (Israel time) and disappears after. */
+var RAFFLE = { start: '2026-11-29T11:37+02:00', end: '2026-12-06T23:59+02:00' };
+(function () {
+  var s = Date.parse(RAFFLE.start), e = Date.parse(RAFFLE.end);
+  if (!(Date.now() >= s && Date.now() <= e)) return;
+  document.querySelectorAll('[data-raffle]').forEach(function (el) { el.hidden = false; });
+  var box = document.querySelector('[data-raffle-count]');
+  function tick() {
+    var left = Math.max(0, e - Date.now()), min = Math.floor(left / 60000);
+    box.querySelector('[data-u=d]').textContent = Math.floor(min / 1440);
+    box.querySelector('[data-u=h]').textContent = Math.floor(min / 60) % 24;
+    box.querySelector('[data-u=m]').textContent = min % 60;
+  }
+  tick();
+  setInterval(tick, 30000);
+
+  /* Ready-made raffle message for new partners, filled in once their link arrives. */
+  var linkEl = document.getElementById('refer-link'), done = document.getElementById('refer-done');
+  var MSG = ['היי! 💜', '', 'רציתי לשתף אתכם במשהו כיפי!', '',
+    'המשפוחה יוצאת בהגרלה על ערב משפחתי מפנק, וכל מי שרוכש משחק משפחתי באתר נכנס להגרלה.', '',
+    'אז אם גם אתם רוצים ליהנות ממשחק משפחתי חדש ואולי גם לזכות בערב מפנק – זה הזמן להציץ במשחקים!', '',
+    '{{link}}', '', 'אולי דווקא אתם תזכו! 💜'];
+  function fill() {
+    var link = linkEl.value; if (!link) return;
+    var text = MSG.join('\n').replace('{{link}}', link);
+    var box = document.getElementById('raffle-share-text');
+    box.textContent = '';
+    MSG.forEach(function (line, i) {
+      if (line === '{{link}}') { var a = document.createElement('span'); a.className = 'lnk'; a.textContent = link; box.appendChild(a); }
+      else box.appendChild(document.createTextNode(line));
+      if (i < MSG.length - 1) box.appendChild(document.createTextNode('\n'));
+    });
+    document.getElementById('raffle-share-wa').href = 'https://wa.me/?text=' + encodeURIComponent(text);
+    document.getElementById('refer-wa').hidden = true;
+    var copy = document.getElementById('raffle-share-copy');
+    copy.onclick = function () {
+      var ok = function () { copy.textContent = 'ההודעה הועתקה! ✓'; setTimeout(function () { copy.textContent = 'העתקת ההודעה'; }, 2200); };
+      var fallback = function () { var r = document.createRange(); r.selectNodeContents(box); var sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok, fallback); else fallback();
+    };
+  }
+  new MutationObserver(fill).observe(done, { attributes: true, attributeFilter: ['hidden'] });
+  fill();
+})();
+</script>
 </body>
 </html>
