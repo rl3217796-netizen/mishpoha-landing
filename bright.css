@@ -1,0 +1,39 @@
+/* Middle version: the table a little lighter and warmer, a soft lamp over the hero, a light that follows the mouse,
+   a quiet glow on the pieces. Loaded after craft.css; look only, purchase flow untouched. */
+.lp3 {
+  --table: #221236; --table-2: #2c1844; --lamp: #ffc46b;
+  --muted: #c9b8dc; --muted-soft: #e4d9ef; --rule: rgba(255,246,232,.26);
+  background:
+    radial-gradient(55% 480px at 30% 0%, rgba(255,180,110,.15), transparent 70%),
+    radial-gradient(40% 420px at 100% 20%, rgba(134,84,173,.28), transparent 72%),
+    radial-gradient(50% 700px at 0% 70%, rgba(255,106,33,.09), transparent 70%),
+    radial-gradient(rgba(255,246,232,.03) 1.2px, transparent 1.7px) 0 0 / 24px 24px,
+    linear-gradient(180deg, #2a1642 0%, var(--table) 35%, #1d0f2f 100%);
+}
+html, body { background: #221236; }
+
+.lp3-nav { background: rgba(34,18,54,.88); }
+
+/* no sparkles; instead a soft light follows the mouse over the tablecloth */
+.lp3-stars { display: none; }
+.br-cursor-light { position: fixed; z-index: 0; left: 0; top: 0; width: 560px; height: 560px; margin: -280px 0 0 -280px; pointer-events: none;
+  border-radius: 50%; background: radial-gradient(closest-side, rgba(255,205,140,.16), rgba(200,150,255,.07) 55%, transparent 100%);
+  opacity: 0; transition: opacity .4s ease; will-change: transform; }
+.br-cursor-light.is-on { opacity: 1; }
+
+/* hero: a soft lamp behind the cards */
+.lp3-hero { position: relative; }
+.lp3-hero::before { content: ""; position: absolute; z-index: -1; top: -5%; bottom: -5%; left: 0; right: auto; width: 52%; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(255,205,140,.24), rgba(255,150,90,.08) 60%, transparent 100%); }
+@media (max-width: 979px) { .lp3-hero::before { width: 100%; top: 45%; } }
+.cr-card { box-shadow: -5px 5px 0 rgba(0,0,0,.4), 0 0 26px rgba(255,205,140,.22); }
+
+/* main button: a soft warm glow */
+.lp3-btn--primary { box-shadow: -5px 5px 0 var(--purple), 0 6px 22px rgba(255,106,33,.28); }
+.lp3-btn--primary:hover { box-shadow: -3px 3px 0 var(--purple), 0 6px 26px rgba(255,106,33,.38); }
+
+/* pieces: a light glow under each */
+.lp3-feature { box-shadow: -7px 7px 0 rgba(0,0,0,.35), 0 12px 34px rgba(255,205,140,.14); }
+.lp3-game { box-shadow: -8px 8px 0 var(--gc, var(--purple)), 0 14px 40px color-mix(in srgb, var(--gc, #8654ad) 22%, transparent); }
+.lp3-game.is-visible:hover { box-shadow: -5px 5px 0 var(--gc, var(--purple)), 0 18px 48px color-mix(in srgb, var(--gc, #8654ad) 38%, transparent); }
+#pricing { filter: drop-shadow(-7px 7px 0 var(--purple)) drop-shadow(0 0 30px rgba(255,205,140,.2)); }
