@@ -185,6 +185,13 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; margin: 0; }
 .ed-a { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
 .ed-a button { flex: none; width: 46px; height: 46px; border-radius: 50%; background: rgba(255, 255, 255, .12); font-weight: 800; font-size: 20px; }
 .ed-a button.ok { background: var(--good); color: #0c3a1f; }
+/* A family's picture or video, in the editor and above the question */
+.media:empty { display: none; }
+.media { display: grid; place-items: center; margin: 0 auto 14px; }
+.media img, .media video { display: block; max-width: 100%; max-height: 40vh; border-radius: 18px; box-shadow: 0 8px 24px rgba(0, 0, 0, .45); background: #000; }
+#ed-prev { margin: 0 0 8px; justify-items: start; }
+#ed-prev img, #ed-prev video { max-height: 200px; }
+.warn { color: var(--amber); font-weight: 700; font-size: 18px; line-height: 1.5; max-width: 900px; text-align: center; margin: 0; }
 .err { color: var(--bad); font-weight: 700; min-height: 1.4em; margin: 6px 0; }
 
 /* End */
@@ -371,11 +378,12 @@ dgpDemo.steps([dgpDemo.click('#go-setup'), dgpDemo.click('#start')]);
         <span id="q-count" style="font-size:20px;font-weight:700"></span>
         <button type="button" class="btn ghost small" id="go-qs">הוספה ועריכה</button>
       </div>
-      <p class="hint">שאלות הבסיס והמשימות כבר בפנים. כאן מוסיפים שאלות ומשימות על המשפחה שלכם – הן יופיעו כשהסביבון נופל על ה׳.</p>
+      <p class="hint">שאלות הבסיס והמשימות כבר בפנים. כאן מוסיפים שאלות ומשימות על המשפחה שלכם – הן יופיעו כשהסביבון נופל על ה׳, כל אחת פעם אחת במשחק.</p>
     </div>
     <div class="glass panel">
       <h3>שאלות (ג׳)</h3>
-      <div class="row">
+      <div class="row" id="g-chips"></div>
+      <div class="row" id="t-row" style="margin-top:12px">
         <span id="t-count" style="font-size:20px;font-weight:700"></span>
         <button type="button" class="btn ghost small" id="go-trivia">צפייה ועריכה</button>
       </div>
@@ -399,6 +407,7 @@ dgpDemo.steps([dgpDemo.click('#go-setup'), dgpDemo.click('#start')]);
       </div>
       <p class="hint" id="d-hint"></p>
     </div>
+    <p class="warn" id="fam-warn" hidden></p>
     <button type="button" class="btn big" id="start">מדליקים!</button>
   </section>
 
@@ -458,6 +467,7 @@ dgpDemo.steps([dgpDemo.click('#go-setup'), dgpDemo.click('#start')]);
         </div>
       </div>
       <div class="legend" id="legend"></div>
+      <p class="warn" id="fam-out" hidden></p>
       <button type="button" class="btn big" id="spin-go">מסובבים!</button>
     </div>
   </div>
@@ -465,6 +475,7 @@ dgpDemo.steps([dgpDemo.click('#go-setup'), dgpDemo.click('#start')]);
   <div class="overlay" id="ask" hidden>
     <div class="glass card">
       <div class="who" id="ask-who"></div>
+      <div class="media" id="ask-media"></div>
       <div class="q" id="ask-q"></div>
       <div class="bar" id="ask-bar"><i></i></div>
       <div class="opts" id="opts"></div>
@@ -476,6 +487,7 @@ dgpDemo.steps([dgpDemo.click('#go-setup'), dgpDemo.click('#start')]);
   <div class="overlay" id="judge" hidden>
     <div class="glass card">
       <div class="who" id="judge-who"></div>
+      <div class="media" id="judge-media"></div>
       <div class="q" id="judge-q"></div>
       <div class="bar" id="judge-bar"><i></i></div>
       <p class="answer" id="judge-ans" hidden></p>
@@ -503,6 +515,8 @@ dgpDemo.steps([dgpDemo.click('#go-setup'), dgpDemo.click('#start')]);
       <div class="emoji">📜</div>
       <div class="q">משימת חובה</div>
       <p id="dare-text"></p>
+      <div class="bar" id="dare-bar" hidden><i></i></div>
+      <button type="button" class="btn small" id="dare-time" hidden></button>
       <p class="hint" style="font-size:18px">עשיתם את המשימה? נר נדלק.</p>
       <div class="row">
         <button type="button" class="btn big" id="dare-done">עשינו! ✓</button>
@@ -529,6 +543,18 @@ dgpDemo.steps([dgpDemo.click('#go-setup'), dgpDemo.click('#start')]);
       <h3 style="font-size:28px" id="ed-title"></h3>
       <label for="ed-q" id="ed-q-label"></label>
       <textarea class="field" id="ed-q" rows="2"></textarea>
+      <label>תמונה או סרטון (לא חובה)</label>
+      <div class="media" id="ed-prev"></div>
+      <div class="row">
+        <button type="button" class="btn ghost small" id="ed-pick">בחירת תמונה או סרטון</button>
+        <button type="button" class="btn ghost small" id="ed-drop" hidden>הסרה</button>
+      </div>
+      <div id="ed-when" hidden>
+        <label>מתי השאלה מופיעה?</label>
+        <div class="row" id="ed-when-chips"></div>
+      </div>
+      <input type="file" id="ed-file" accept="image/*,video/*" hidden>
+      <p class="hint">התמונה או הסרטון נשמרים רק במחשב הזה, ועובדים גם בלי אינטרנט. בסרטון, הזמן מתחיל לרוץ כשהסרטון נגמר.</p>
       <div id="ed-fam">
         <label>תשובות – לחצו על האות של התשובה הנכונה</label>
         <div id="ed-answers"></div>
@@ -589,6 +615,7 @@ dgpDemo.steps([dgpDemo.click('#go-setup'), dgpDemo.click('#start')]);
         <li><b>פ – פעולה!</b> משימה בזמן קצוב, והמנחה מחליט אם הקבוצה הצליחה.</li>
         <li>תשובה נכונה או משימה שהצליחה מדליקות נר. אחרת התור עובר הלאה.</li>
         <li>הסביבון לא לגמרי מקרי: בכל שישה סיבובים יוצאים שני קלפי נס, שתי משימות, שאלה ושאלה משפחתית.</li>
+        <li>כל שאלה משפחתית יוצאת רק פעם אחת במשחק. כשהן נגמרות, ה׳ כבה ויוצאות במקומה שאלות רגילות (או משימות, כשמשחקים בלי שאלות ידע).</li>
       </ul>
       <h4>השאלות</h4>
       <ul>
@@ -623,8 +650,8 @@ dgpDemo.steps([dgpDemo.click('#go-setup'), dgpDemo.click('#start')]);
         <li><b>זמן לתשובה</b> – או בלי הגבלה.</li>
         <li><b>רמת השאלות</b> – רגיל (קשות ובינוניות, ועל כל 10 אחת קלה), רק קשה, או רק קל. שאלות חנוכה יוצאות בכל רמה.</li>
         <li><b>מי משחק</b> – כולם (עם מעט שאלות לגברים), רק גברים (יותר שאלות לגברים), רק נשים ובחורות, או בלי גברים (בשתי האחרונות אין שאלות לגברים).</li>
-        <li><b>השאלות של המשפחה שלנו</b> – כותבים שאלות על המשפחה: עם כמה תשובות (אמריקאית), עם תשובה אחת (שאלה פתוחה), או בלי תשובות (משימה משפחתית). אפשר גם להדביק רשימה שלמה.</li>
-        <li><b>שאלות</b> – "צפייה ועריכה" מראה את כל השאלות, ואפשר לכבות שאלות שלא רוצים.</li>
+        <li><b>השאלות של המשפחה שלנו</b> – כותבים שאלות על המשפחה: עם כמה תשובות (אמריקאית), עם תשובה אחת (שאלה פתוחה), או בלי תשובות (משימה משפחתית). אפשר גם להדביק רשימה שלמה. לכל שאלה ולכל משימה אפשר להוסיף תמונה או סרטון, ובסרטון לבחור אם השאלה מופיעה בזמן הסרטון או רק אחריו. הם נשמרים רק במחשב הזה, אז משחקים באותו מחשב שבו הוסיפו אותם.</li>
+        <li><b>שאלות</b> – "צפייה ועריכה" מראה את כל השאלות, ואפשר לכבות שאלות שלא רוצים. אפשר גם לבחור "רק שאלות משפחתיות ומשימות": אז אין שאלות ידע, והסביבון לא נופל על ג׳.</li>
         <li><b>משימות פעולה</b> – המשימות של האות פ. אפשר לשנות, להוסיף ולקבוע לכל משימה כמה זמן יש. "שירו יחד שיר חנוכה" יוצאת רק במשחק של רק גברים או רק נשים ובחורות.</li>
       </ul>
       <h4>הפסקה והמשך</h4>
@@ -1012,19 +1039,19 @@ dgpDemo.steps([dgpDemo.click('#go-setup'), dgpDemo.click('#start')]);
     ["men", 3, "מי הם השלושה שעמדה להם החמה?", "משה, יהושע ונקדימון בן גוריון", "יהושע, חזקיהו ואליהו", "משה, אהרן ויהושע", "יהושע, שמואל ודוד"],
     ["men", 3, "איזו מסכת היא הקצרה ביותר בתלמוד הבבלי?", "תמיד", "הוריות", "מעילה", "מכות"]];
   BANK.forEach(function (d) { var q = { q: d[2], a: d[7] ? [d[3]] : d.slice(3, 7), c: 0, cat: d[0], lv: d[1] }; if (d[7]) q.o = d[7]; TRIVIA.push(q); });
-  /* Dares: [team|solo, all|men|women, text, (1: only when only men or only women play)] */
+  /* Dares: [team|solo, all|men|women, text, (1: only when only men or only women play), (seconds: a timed dare)] */
   var DARES = [["team", "all", "לשיר עכשיו שיר שלם בקול רם – כל הקבוצה ביחד.", 1],
     ["team", "all", "לומר מחמאה אמיתית לכל אחד מהקבוצה היריבה."],
-    ["team", "all", "לדבר רק בחרוזים עד התור הבא שלכם."],
-    ["team", "all", "נציג אחד עומד על רגל אחת עד התור הבא שלכם."],
+    ["team", "all", "לדבר דקה שלמה רק בחרוזים.", 0, 60],
+    ["team", "all", "נציג אחד עומד על רגל אחת דקה שלמה.", 0, 60],
     ["team", "all", "להכין כוס שתייה חמה לכל מי שהיריבים יבחרו."],
     ["team", "all", "לקום מחר ראשונים ולהכין ארוחת בוקר לכולם."],
     ["team", "all", "לתת ליריבים לבחור לכם שם קבוצה חדש עד סוף המשחק."],
     ["team", "all", "לעשות עשר קפיצות במקום – כל הקבוצה."],
-    ["team", "all", "לשבת על הרצפה עד סוף המשחק – כל הקבוצה."],
-    ["team", "all", "לדבר רק בלחש עד התור הבא שלכם."],
+    ["team", "all", "כל הקבוצה יושבת על הרצפה דקה שלמה.", 0, 60],
+    ["team", "all", "לספר בלחש, דקה שלמה, מה הכי אהבתם בחנוכה.", 0, 60],
     ["team", "all", "להגיש קינוח לכל הנוכחים – ולאכול אחרונים."],
-    ["team", "all", "לא לומר את המילה \"לא\" עד התור הבא שלכם."],
+    ["team", "all", "היריבים שואלים אתכם שאלות דקה שלמה, ואסור לכם לומר \"כן\" או \"לא\".", 0, 60],
     ["team", "all", "לעמוד בשורה לפי הגובה תוך עשר שניות, בלי לדבר."],
     ["team", "all", "לשיר ביחד \"שיר המעלות\" בקול רם."],
     ["team", "all", "להחליף מקומות ישיבה עם הקבוצה היריבה עד התור הבא."],
@@ -1048,8 +1075,8 @@ dgpDemo.steps([dgpDemo.click('#go-setup'), dgpDemo.click('#start')]);
     ["solo", "all", "לספר מה הדבר הכי טוב שקרה לך השבוע."],
     ["solo", "all", "להכין לכל הנוכחים כוס שתייה."],
     ["solo", "all", "לעשות עשר קפיצות במקום."],
-    ["solo", "all", "לשבת על הרצפה עד התור הבא."],
-    ["solo", "all", "לדבר רק בלחש עד התור הבא."],
+    ["solo", "all", "לדבר דקה שלמה רק בחרוזים.", 0, 60],
+    ["solo", "all", "לספר בלחש, דקה שלמה, מה הכי אהבת בחנוכה.", 0, 60],
     ["solo", "all", "לשיר בקול רם בית אחד משיר שבת."],
     ["team", "men", "לשטוף ביחד את כל הכלים של הסעודה."],
     ["team", "men", "לקפל ביחד את כל הכביסה שמחכה בבית."],
@@ -1116,7 +1143,7 @@ dgpDemo.steps([dgpDemo.click('#go-setup'), dgpDemo.click('#start')]);
 
   /* ---------- Saved settings ---------- */
   var G = { n: 2, teams: NAMES.slice(), goal: 8, secs: 30, fam: [], tasks: null, sound: true,
-    lvl: 'mix', who: 'all', play: 'team', dareOn: true, daresOff: [], ownDares: [], qOff: [] };
+    lvl: 'mix', who: 'all', play: 'team', dareOn: true, daresOff: [], ownDares: [], qOff: [], trivia: true };
   try {
     var saved = JSON.parse(localStorage.getItem(KEY) || 'null');
     if (saved && typeof saved === 'object') Object.keys(G).forEach(function (k) { if (saved[k] !== undefined) G[k] = saved[k]; });
@@ -1132,11 +1159,98 @@ dgpDemo.steps([dgpDemo.click('#go-setup'), dgpDemo.click('#start')]);
   if (!Array.isArray(G.ownDares)) G.ownDares = [];
   if (!Array.isArray(G.qOff)) G.qOff = [];
   G.dareOn = G.dareOn !== false;
+  G.trivia = G.trivia !== false; /* false: only the family's questions and the tasks, no general-knowledge questions */
   function valid(q) { return q && typeof q.q === 'string' && Array.isArray(q.a); }
   G.fam = G.fam.filter(valid);
   G.tasks = Array.isArray(G.tasks) ? G.tasks.filter(valid) : [];
   if (!G.tasks.length) G.tasks = defaultTasks();
   function save() { try { localStorage.setItem(KEY, JSON.stringify(G)); } catch (e) {} }
+
+  /* ---------- Pictures and videos of the family's questions and tasks ----------
+   * Too big for localStorage, so they live in the browser's IndexedDB on this computer;
+   * a question keeps only the file's id (m) and whether it is a video (mv). */
+  var media = (function () {
+    var db = null;
+    function open() {
+      if (!db) {
+        db = new Promise(function (ok, fail) {
+          var r = window.indexedDB ? indexedDB.open(KEY + '-media', 1) : null;
+          if (!r) { fail(new Error('IndexedDB is not available')); return; }
+          r.onupgradeneeded = function () { r.result.createObjectStore('files'); };
+          r.onsuccess = function () { ok(r.result); };
+          r.onerror = function () { fail(r.error); };
+        });
+        db.catch(function () { db = null; });
+      }
+      return db;
+    }
+    function request(mode, act) {
+      return open().then(function (d) {
+        return new Promise(function (ok, fail) {
+          var tx = d.transaction('files', mode), r = act(tx.objectStore('files'));
+          tx.oncomplete = function () { ok(r.result); };
+          tx.onerror = tx.onabort = function () { fail(tx.error); };
+        });
+      });
+    }
+    return {
+      put: function (blob) {
+        var id = 'm' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+        return request('readwrite', function (s) { return s.put(blob, id); }).then(function () { return id; });
+      },
+      get: function (id) { return request('readonly', function (s) { return s.get(id); }); },
+      del: function (id) { if (id) request('readwrite', function (s) { return s.delete(id); }).catch(function () {}); }
+    };
+  })();
+  var MEDIA_SIDE = 1600; /* photos from a phone are shrunk to this many pixels on the long side */
+  function shrinkImage(file) {
+    return new Promise(function (ok) {
+      if (file.type === 'image/gif') { ok(file); return; } /* keeps the animation */
+      var url = URL.createObjectURL(file), im = new Image();
+      im.onload = function () {
+        var k = Math.min(1, MEDIA_SIDE / Math.max(im.naturalWidth, im.naturalHeight));
+        if (k === 1 && file.size < 1500000) { URL.revokeObjectURL(url); ok(file); return; }
+        var c = document.createElement('canvas'), x = c.getContext('2d');
+        c.width = Math.round(im.naturalWidth * k); c.height = Math.round(im.naturalHeight * k);
+        x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(url);
+        c.toBlob(function (b) { ok(b || file); }, 'image/jpeg', .85);
+      };
+      im.onerror = function () { URL.revokeObjectURL(url); ok(file); };
+      im.src = url;
+    });
+  }
+  /** Puts a picture or video in box (emptying it first) and returns the element, or null. */
+  function mediaEl(box, blob) {
+    clearMedia(box);
+    if (!blob) return null;
+    var video = /^video\//.test(blob.type), el = document.createElement(video ? 'video' : 'img');
+    el.src = URL.createObjectURL(blob);
+    if (video) { el.controls = true; el.playsInline = true; } else el.alt = '';
+    box.appendChild(el);
+    return el;
+  }
+  function clearMedia(box) {
+    Array.prototype.forEach.call(box.children, function (el) { if (el.pause) el.pause(); URL.revokeObjectURL(el.src); });
+    box.innerHTML = '';
+  }
+  /** Shows a question's picture or video, then calls start: at once for a picture, when a video ends. */
+  function showMedia(box, q, start) {
+    clearMedia(box);
+    if (!q.m) { start(); return; }
+    var my = run;
+    if (!q.mv) start();
+    media.get(q.m).then(function (blob) {
+      if (my !== run || box.closest('.overlay').hidden) return;
+      var el = mediaEl(box, blob);
+      if (!q.mv) return;
+      if (!el) { start(); return; }
+      el.onended = el.onerror = function () { el.onended = el.onerror = null; start(); };
+      el.autoplay = true;
+    }, function () { if (q.mv) start(); });
+  }
+  /** Shows a full, still bar while a video plays. */
+  function fullBar(bar) { var fill = bar.firstElementChild; bar.hidden = false; fill.style.transition = 'none'; fill.style.width = '100%'; }
   function teamName(i) { return (G.teams[i] || '').trim() || (G.play === 'solo' ? 'שחקן ' + (i + 1) : NAMES[i]); }
   /* ---------- Trivia mix (as in מרוץ המבצרים) ---------- */
   var WEIGHT = { hanukkah: 4, general: 3, torah: 3, halacha: 2, math: 2, men: 1, series: 1 };
@@ -1170,7 +1284,7 @@ dgpDemo.steps([dgpDemo.click('#go-setup'), dgpDemo.click('#start')]);
   }
   /* ---------- Dares ---------- */
   function allDares() {
-    return DARES.map(function (d) { return { t: d[2], k: d[0], g: d[1], sep: !!d[3] }; })
+    return DARES.map(function (d) { return { t: d[2], k: d[0], g: d[1], sep: !!d[3], s: d[4] || 0 }; })
       .concat(G.ownDares.map(function (d) { return { t: d.t, k: d.k, g: d.g, own: true }; }));
   }
   function separate() { return G.who === 'men' || G.who === 'women'; }
@@ -1243,6 +1357,7 @@ dgpDemo.steps([dgpDemo.click('#go-setup'), dgpDemo.click('#start')]);
   function stopGame() {
     run++; clearInterval(timer);
     ['spin', 'ask', 'judge', 'card', 'dare'].forEach(function (id) { $(id).hidden = true; });
+    clearMedia($('ask-media')); clearMedia($('judge-media'));
     S.pick = S.verdict = S.choose = S.cont = S.spin = S.dare = null;
   }
   /* Leaving the game keeps it saved: the opening screen offers to continue it. */
@@ -1274,6 +1389,8 @@ dgpDemo.steps([dgpDemo.click('#go-setup'), dgpDemo.click('#start')]);
     chips($('w-chips'), ['all', 'men', 'women', 'nomen'], G.who, function (v) { return WHO[v][0]; }, function (v) { G.who = v; });
     $('l-hint').textContent = LVL[G.lvl][1] + ' שאלות החנוכה יוצאות בכל רמה. ' + inPlay().length + ' שאלות במשחק.';
     $('w-hint').textContent = WHO[G.who][1];
+    chips($('g-chips'), [true, false], G.trivia, function (v) { return v ? 'עם שאלות ידע' : 'רק שאלות משפחתיות ומשימות'; }, function (v) { G.trivia = v; });
+    $('t-row').hidden = !G.trivia;
     $('t-count').textContent = inPlay().length + ' שאלות במשחק' + (G.qOff.length ? ' · ' + G.qOff.length + ' כבויות' : '');
     chips($('d-chips'), [true, false], G.dareOn, function (v) { return v ? 'עם משימות חובה' : 'בלי משימות חובה'; }, function (v) { G.dareOn = v; });
     $('d-count').textContent = G.dareOn ? daresInPlay().length + (solo ? ' משימות אישיות' : ' משימות לקבוצה') + ' במשחק' : 'בלי משימות חובה';
@@ -1292,6 +1409,16 @@ dgpDemo.steps([dgpDemo.click('#go-setup'), dgpDemo.click('#start')]);
     })(i);
     $('q-count').textContent = G.fam.length ? G.fam.length + ' שאלות משפחתיות' : 'עדיין לא הוספתם שאלות משלכם';
     $('task-count').textContent = G.tasks.length + ' משימות';
+    var warn = famWarning(); $('fam-warn').hidden = !warn; $('fam-warn').textContent = warn;
+  }
+  /* About one turn in 6 (2 in 6 without trivia) lands on ה, and a game takes roughly 1.5 turns per candle. */
+  function famNeeded() { return Math.ceil(G.n * G.goal * 1.5 * (G.trivia ? 1 : 2) / 6); }
+  function famInstead() { return G.trivia ? 'שאלות רגילות' : 'משימות'; }
+  function famWarning() {
+    if (!G.fam.length) return G.trivia ? '' : '⚠️ לא הוספתם שאלות משפחתיות, אז במשחק יצאו רק משימות וקלפי נס. כדאי להוסיף שאלות ב"השאלות של המשפחה שלנו".';
+    if (G.fam.length >= famNeeded()) return '';
+    return '⚠️ אין מספיק שאלות משפחתיות: יש ' + G.fam.length + ', ובמשחק כזה צריך בערך ' + famNeeded() + '. כל שאלה יוצאת רק פעם אחת. ' +
+      'כשהן ייגמרו, ה׳ יכבה ובמקום השאלות המשפחתיות יצאו ' + famInstead() + '. אפשר להוסיף עוד שאלות לפני שמתחילים.';
   }
   function goSetup() { renderSetup(); show('setup'); }
   $('go-setup').addEventListener('click', function () { sfx.tick(); goSetup(); });
@@ -1391,9 +1518,12 @@ dgpDemo.steps([dgpDemo.click('#go-setup'), dgpDemo.click('#start')]);
   $('help-ok').addEventListener('click', function () { $('help').hidden = true; });
 
   /* ---------- Editor for the two lists a family can change: its own questions and the tasks ---------- */
-  var ed = { i: -1, c: 0, tasks: false };
+  /* file: a newly picked picture or video, not saved yet. drop: the saved one is to be removed. */
+  /* after: with a video, the question shows only when the video ends. */
+  var ed = { i: -1, c: 0, tasks: false, file: null, drop: false, after: false };
   function items() { return ed.tasks ? G.tasks : G.fam; }
-  function kind(q) { return q.a.length > 1 ? 'אמריקאית' : q.a.length ? 'שאלה פתוחה' : 'משימה' + (q.s ? ' · ' + q.s + ' שניות' : '') + (singing(q) ? ' · רק במשחק של רק גברים או רק נשים' : ''); }
+  function kind(q) { return (q.m ? (q.mv ? (q.ma ? '🎬 סרטון, ואחריו ' + (ed.tasks ? 'המשימה' : 'השאלה') + ' · ' : '🎬 סרטון · ') : '🖼 תמונה · ') : '') + basicKind(q); }
+  function basicKind(q) { return q.a.length > 1 ? 'אמריקאית' : q.a.length ? 'שאלה פתוחה' : 'משימה' + (q.s ? ' · ' + q.s + ' שניות' : '') + (singing(q) ? ' · רק במשחק של רק גברים או רק נשים' : ''); }
   function openList(tasks) {
     ed.tasks = tasks;
     $('qs-title').textContent = tasks ? 'משימות פעולה' : 'השאלות של המשפחה שלנו';
@@ -1415,7 +1545,7 @@ dgpDemo.steps([dgpDemo.click('#go-setup'), dgpDemo.click('#start')]);
       var d = document.createElement('button'); d.type = 'button'; d.textContent = 'מחיקה';
       d.addEventListener('click', function () {
         if (!d.dataset.sure) { d.dataset.sure = '1'; d.textContent = 'למחוק?'; return; }
-        items().splice(i, 1); if (!G.tasks.length) G.tasks = defaultTasks(); save(); renderQs();
+        media.del(q.m); items().splice(i, 1); if (!G.tasks.length) G.tasks = defaultTasks(); save(); renderQs();
       });
       row.appendChild(e); row.appendChild(d); list.appendChild(row);
     });
@@ -1426,6 +1556,7 @@ dgpDemo.steps([dgpDemo.click('#go-setup'), dgpDemo.click('#start')]);
     var b = this;
     if (!b.dataset.sure) { b.dataset.sure = '1'; b.textContent = 'למחוק את השינויים ולשחזר?'; return; }
     delete b.dataset.sure; b.textContent = 'שחזור משימות הבסיס';
+    G.tasks.forEach(function (q) { media.del(q.m); });
     G.tasks = defaultTasks(); save(); renderQs();
   });
   var edBox = $('ed-answers');
@@ -1444,18 +1575,60 @@ dgpDemo.steps([dgpDemo.click('#go-setup'), dgpDemo.click('#start')]);
     $('ed-q').placeholder = ed.tasks ? 'למשל: שירו יחד את השיר של סבא' : 'למשל: איזה מאכל סבתא הכי אוהבת להכין?';
     $('ed-fam').hidden = ed.tasks; $('ed-task').hidden = !ed.tasks; $('ed-s').value = q.s || TASK_SECS;
     $('ed-q').value = q.q; LETTERS.forEach(function (_, k) { $('ed-a' + k).value = q.a[k] || ''; });
+    ed.file = null; ed.drop = false; ed.after = !!q.ma; $('ed-file').value = ''; $('ed-save').disabled = false; previewMedia(q);
     $('ed-err').textContent = ''; syncCorrect(); $('editor').hidden = false; $('ed-q').focus();
   }
+  function previewMedia(q) {
+    var box = $('ed-prev');
+    $('ed-drop').hidden = !(ed.file || (q.m && !ed.drop));
+    renderWhen(ed.file ? /^video\//.test(ed.file.type) : q.mv && !ed.drop);
+    if (ed.file) { checkVideo(mediaEl(box, ed.file)); return; }
+    clearMedia(box);
+    if (q.m && !ed.drop) media.get(q.m).then(function (blob) { if (!$('editor').hidden && !ed.file && !ed.drop) mediaEl(box, blob); }, function () {});
+  }
+  function renderWhen(video) {
+    $('ed-when').hidden = !video;
+    var what = ed.tasks ? 'המשימה' : 'השאלה';
+    chips($('ed-when-chips'), [false, true], ed.after, function (v) { return v ? what + ' אחרי הסרטון' : what + ' בזמן הסרטון'; },
+      function (v) { ed.after = v; }, function () { renderWhen(true); });
+  }
+  /* Some phone videos (such as iPhone HEVC) do not play on every computer: say so while still editing. */
+  function checkVideo(el) {
+    if (el && el.tagName === 'VIDEO') el.onerror = function () { $('ed-err').textContent = 'המחשב הזה לא מצליח להציג את הסרטון הזה. נסו סרטון אחר, למשל בפורמט MP4.'; };
+  }
+  function editing() { return items()[ed.i] || {}; }
+  $('ed-pick').addEventListener('click', function () { $('ed-file').click(); });
+  $('ed-file').addEventListener('change', async function () {
+    var f = this.files[0];
+    if (!f) return;
+    if (!/^(image|video)\//.test(f.type)) { $('ed-err').textContent = 'אפשר לבחור רק תמונה או סרטון.'; return; }
+    $('ed-err').textContent = '';
+    ed.file = /^image\//.test(f.type) ? await shrinkImage(f) : f;
+    previewMedia(editing());
+  });
+  $('ed-drop').addEventListener('click', function () {
+    ed.file = null; ed.drop = true; $('ed-file').value = ''; $('ed-err').textContent = ''; previewMedia(editing());
+  });
   $('add-q').addEventListener('click', function () { openEditor(-1); });
-  $('ed-cancel').addEventListener('click', function () { $('editor').hidden = true; });
-  $('ed-save').addEventListener('click', function () {
+  function closeEditor() { clearMedia($('ed-prev')); $('editor').hidden = true; }
+  $('ed-cancel').addEventListener('click', closeEditor);
+  $('ed-save').addEventListener('click', async function () {
     var text = $('ed-q').value.trim(), raw = LETTERS.map(function (_, k) { return $('ed-a' + k).value.trim(); });
     var a = raw.filter(Boolean);
     if (!text) { $('ed-err').textContent = ed.tasks ? 'צריך לכתוב משימה.' : 'צריך לכתוב שאלה.'; return; }
     if (!ed.tasks && a.length > 1 && !raw[ed.c]) { $('ed-err').textContent = 'סמנו את האות של התשובה הנכונה.'; return; }
     var q = ed.tasks ? task(text, $('ed-s').value) : { q: text, a: a, c: a.length > 1 ? a.indexOf(raw[ed.c]) : 0 };
+    var old = editing(), m = ed.drop ? null : old.m || null, mv = !!old.mv;
+    if (ed.file) {
+      var btn = this; btn.disabled = true; $('ed-err').textContent = '';
+      try { m = await media.put(ed.file); mv = /^video\//.test(ed.file.type); }
+      catch (e) { $('ed-err').textContent = 'לא הצלחנו לשמור את הקובץ במחשב. אולי הוא גדול מדי, נסו קובץ קטן יותר.'; return; }
+      finally { btn.disabled = false; }
+    }
+    if (old.m && old.m !== m) media.del(old.m);
+    if (m) { q.m = m; if (mv) q.mv = true; if (mv && ed.after) q.ma = true; }
     if (ed.i < 0) items().unshift(q); else items()[ed.i] = q;
-    save(); $('editor').hidden = true; renderQs();
+    save(); closeEditor(); renderQs();
   });
   $('paste-q').addEventListener('click', function () {
     $('paste-hint').textContent = ed.tasks ? 'כל שורה היא משימה אחת.' : 'כל שורה היא שאלה. מפרידים בקו | בין השאלה לתשובות, והתשובה הראשונה היא הנכונה. למשל: באיזו עיר סבא נולד? | ירושלים | חיפה | צפת | טבריה';
@@ -1483,10 +1656,18 @@ dgpDemo.steps([dgpDemo.click('#go-setup'), dgpDemo.click('#start')]);
     { id: 'task', L: 'פ', name: 'פעולה!', desc: 'משימה לקבוצה' }
   ];
   /** The dreidel is not pure chance: every 6 spins hold 2 cards, 2 tasks, a trivia question and a family
-   *  question (trivia again when the family added none), shuffled so that two cards never come in a row. */
+   *  question (trivia again when the family added none), shuffled so that two cards never come in a row.
+   *  Without trivia the two questions are family questions, or tasks when the family added none. */
+  function questionFaces() {
+    if (G.trivia) return ['trivia', famLeft() ? 'fam' : 'trivia'];
+    return famLeft() ? ['fam', 'fam'] : ['task', 'task'];
+  }
+  /* Each family question comes up once a game; when they run out, ה gives way to a question, or to a task without questions. */
+  function famLeft() { return S.decks.fam ? S.decks.fam.length : G.fam.length; }
+  function famOrNext(id) { return id === 'fam' && !famLeft() ? (G.trivia ? 'trivia' : 'task') : id; }
   function nextFace() {
     if (!S.bag.length) {
-      var ids = ['luck', 'luck', 'task', 'task', 'trivia', G.fam.length ? 'fam' : 'trivia'], bad = true;
+      var ids = ['luck', 'luck', 'task', 'task'].concat(questionFaces()), bad = true;
       while (bad) {
         shuffle(ids);
         bad = S.lastLuck && ids[ids.length - 1] === 'luck';
@@ -1494,7 +1675,7 @@ dgpDemo.steps([dgpDemo.click('#go-setup'), dgpDemo.click('#start')]);
       }
       S.bag = ids;
     }
-    var id = S.bag.pop();
+    var id = famOrNext(S.bag.pop());
     S.lastLuck = id === 'luck';
     return FACES.filter(function (f) { return f.id === id; })[0];
   }
@@ -1526,7 +1707,7 @@ dgpDemo.steps([dgpDemo.click('#go-setup'), dgpDemo.click('#start')]);
   function pool(id) { return id === 'fam' ? G.fam : id === 'task' ? G.tasks.filter(function (q) { return !singing(q) || separate(); }) : TRIVIA; }
   function nextItem(id) {
     if (id === 'trivia') return nextTrivia();
-    if (!S.decks[id] || !S.decks[id].length) S.decks[id] = shuffle(pool(id).slice());
+    if (!S.decks[id] || !S.decks[id].length && id !== 'fam') S.decks[id] = shuffle(pool(id).slice());
     return S.decks[id].pop();
   }
   function cardsInPlay() { return CARDS.filter(function (c) { return c.id !== 'chova' || daresInPlay().length; }); }
@@ -1536,16 +1717,22 @@ dgpDemo.steps([dgpDemo.click('#go-setup'), dgpDemo.click('#start')]);
     if (!left.length) { S.dares = []; left = all; }
     var d = left[Math.floor(Math.random() * left.length)];
     S.dares.push(d.t);
-    return d.t;
+    return d;
   }
   /** Shows a dare; resolves true when the team did it. */
-  function showDare(text, team) {
+  function showDare(d, team) {
     return new Promise(function (done) {
       $('dare').style.setProperty('--tc', COL[team]);
       $('dare-who').textContent = 'משימה ל' + teamName(team);
-      $('dare-text').textContent = text;
+      $('dare-text').textContent = d.t;
+      $('dare-bar').hidden = true;
+      $('dare-time').hidden = !d.s; $('dare-time').textContent = '⏱ מתחילים – ' + (d.s === 60 ? 'דקה' : d.s + ' שניות');
+      $('dare-time').onclick = function () {
+        this.hidden = true;
+        countdown($('dare-bar'), d.s, function () { sfx.win(); });
+      };
       $('dare').hidden = false;
-      S.dare = function (did) { S.dare = null; $('dare').hidden = true; sfx.tick(); done(did); };
+      S.dare = function (did) { S.dare = null; clearInterval(timer); $('dare').hidden = true; sfx.tick(); done(did); };
     });
   }
   $('dare-done').addEventListener('click', function () { if (S.dare) S.dare(true); });
@@ -1613,9 +1800,11 @@ dgpDemo.steps([dgpDemo.click('#go-setup'), dgpDemo.click('#start')]);
   /** Lets the host spin the dreidel; resolves with the face it lands on. */
   function spin(t) {
     return new Promise(function (done) {
-      var my = run, open = FACES.filter(function (f) { return pool(f.id).length || f.id === 'luck'; });
+      var my = run, open = FACES.filter(function (f) { return f.id === 'luck' || (f.id === 'fam' ? famLeft() : pool(f.id).length) && (f.id !== 'trivia' || G.trivia); });
       $('spin').style.setProperty('--tc', COL[t]);
       $('spin-who').textContent = 'תור ' + teamName(t);
+      $('fam-out').hidden = !G.fam.length || famLeft() > 0;
+      $('fam-out').textContent = 'השאלות המשפחתיות נגמרו, ולכן ה׳ כבה. במקומן יוצאות ' + famInstead() + '.';
       $('legend').innerHTML = FACES.map(function (f) { return '<div data-f="' + f.id + '"' + (open.indexOf(f) < 0 ? ' class="off"' : '') + '><b>' + f.L + '</b>' + f.desc + '</div>'; }).join('');
       $('drd').classList.add('wob'); $('spin-go').hidden = false; $('spin').hidden = false;
       S.spin = async function () {
@@ -1762,16 +1951,19 @@ dgpDemo.steps([dgpDemo.click('#go-setup'), dgpDemo.click('#start')]);
     }, 1000);
   }
 
+  function watchFirst(q) { return '🎬 צפו בסרטון – ' + (q.a.length ? 'השאלה' : 'המשימה') + ' תופיע כשהוא ייגמר'; }
   /** Shows a multiple-choice question; resolves true when the correct option is chosen, false on a wrong one or timeout. */
   function ask(q, who, team) {
     return new Promise(function (done) {
       var open = q.a.length === 1, inp = $('open-in'), res = $('open-res');
       var order = open ? [] : shuffle(q.a.map(function (_, k) { return k; })), box = $('opts');
-      box.hidden = open; $('open').hidden = !open; res.hidden = true;
+      var later = q.mv && q.ma; /* the question waits for the end of the video */
+      box.hidden = open || later; $('open').hidden = !open || later; res.hidden = true;
       inp.value = ''; inp.className = 'open-in'; inp.disabled = false; $('open').querySelector('button').disabled = false;
       $('ask').style.setProperty('--tc', COL[team]);
-      $('ask-who').textContent = who; $('ask-q').textContent = q.q;
+      $('ask-who').textContent = who; $('ask-q').textContent = later ? watchFirst(q) : q.q;
       box.innerHTML = '';
+      var pick;
       order.forEach(function (k, pos) {
         var b = document.createElement('button');
         b.type = 'button'; b.className = 'opt';
@@ -1795,11 +1987,21 @@ dgpDemo.steps([dgpDemo.click('#go-setup'), dgpDemo.click('#start')]);
         if (ok) sfx.good(); else sfx.bad();
         await wait(open && !ok ? 2600 : 1700);
         if (my !== run) return;
+        clearMedia($('ask-media'));
         $('ask').hidden = true; box.hidden = false; $('open').hidden = true; res.hidden = true; done(ok);
       };
+      pick = S.pick;
       $('ask').hidden = false;
-      if (open) setTimeout(function () { inp.focus(); }, 60);
-      countdown($('ask-bar'), G.secs, function () { if (S.pick) S.pick(-1); });
+      if (open && !later) setTimeout(function () { inp.focus(); }, 60);
+      if (q.mv) fullBar($('ask-bar'));
+      showMedia($('ask-media'), q, function () {
+        if (S.pick !== pick) return;
+        if (later) {
+          $('ask-q').textContent = q.q; box.hidden = open; $('open').hidden = !open;
+          if (open) inp.focus();
+        }
+        countdown($('ask-bar'), G.secs, function () { if (S.pick) S.pick(-1); });
+      });
     });
   }
   $('open').addEventListener('submit', function (e) {
@@ -1809,23 +2011,30 @@ dgpDemo.steps([dgpDemo.click('#go-setup'), dgpDemo.click('#start')]);
   document.addEventListener('keydown', function (e) {
     if (e.target && e.target.id === 'open-in') return;
     var k = '1234'.indexOf(e.key);
-    if (k >= 0 && !paused && S.pick && !$('ask').hidden && k < $('opts').children.length) S.pick(k);
+    if (k >= 0 && !paused && S.pick && !$('ask').hidden && !$('opts').hidden && k < $('opts').children.length) S.pick(k);
   });
 
   /** Shows an open question or a task; the host decides whether the team made it. */
   function judge(q, who, team) {
     return new Promise(function (done) {
       $('judge').style.setProperty('--tc', COL[team]);
-      $('judge-who').textContent = who; $('judge-q').textContent = q.q;
+      var later = q.mv && q.ma;
+      $('judge-who').textContent = who; $('judge-q').textContent = later ? watchFirst(q) : q.q;
       $('judge-ans').hidden = true; $('judge-ans').textContent = q.a.length ? '✓ ' + q.a[0] + (q.o && q.o.length ? ' (מתקבל גם: ' + q.o.join(', ') + ')' : '') : '';
-      $('judge-show').hidden = !q.a.length;
-      S.verdict = function (ok) {
+      $('judge-show').hidden = !q.a.length || later;
+      var verdict = S.verdict = function (ok) {
         S.verdict = null; clearInterval(timer);
         if (ok) sfx.good(); else sfx.bad();
+        clearMedia($('judge-media'));
         $('judge').hidden = true; done(ok);
       };
       $('judge').hidden = false;
-      countdown($('judge-bar'), q.s || G.secs, function () { sfx.bad(); });
+      if (q.mv) fullBar($('judge-bar'));
+      showMedia($('judge-media'), q, function () {
+        if (S.verdict !== verdict) return;
+        if (later) { $('judge-q').textContent = q.q; $('judge-show').hidden = !q.a.length; }
+        if ($('judge-ans').hidden) countdown($('judge-bar'), q.s || G.secs, function () { sfx.bad(); });
+      });
     });
   }
   $('judge-show').addEventListener('click', function () { $('judge-ans').hidden = false; this.hidden = true; clearInterval(timer); });
@@ -1865,7 +2074,7 @@ dgpDemo.steps([dgpDemo.click('#go-setup'), dgpDemo.click('#start')]);
   function contentSig() { return JSON.stringify([G.fam, G.tasks]).length; }
   function saveProgress() {
     var p = { h: S.h, shield: S.shield, turn: S.turn, decks: S.decks, bag: S.bag, lastLuck: S.lastLuck, used: S.used, sinceEasy: S.sinceEasy, dares: S.dares,
-      lvl: G.lvl, who: G.who, play: G.play, n: G.n, teams: G.teams.slice(0, G.n), goal: G.goal, secs: G.secs, sig: contentSig() };
+      lvl: G.lvl, who: G.who, play: G.play, trivia: G.trivia, n: G.n, teams: G.teams.slice(0, G.n), goal: G.goal, secs: G.secs, sig: contentSig() };
     try { localStorage.setItem(PKEY, JSON.stringify(p)); } catch (e) {}
   }
   function clearProgress() { try { localStorage.removeItem(PKEY); } catch (e) {} }
@@ -1887,7 +2096,7 @@ dgpDemo.steps([dgpDemo.click('#go-setup'), dgpDemo.click('#start')]);
   $('resume-go').addEventListener('click', function () {
     var p = savedProgress(); if (!p) return renderResume();
     stopGame();
-    G.n = p.n; G.goal = p.goal; G.secs = p.secs; if (p.lvl) G.lvl = p.lvl; if (p.who) G.who = p.who; if (p.play) G.play = p.play;
+    G.n = p.n; G.goal = p.goal; G.secs = p.secs; if (p.lvl) G.lvl = p.lvl; if (p.who) G.who = p.who; if (p.play) G.play = p.play; if (p.trivia !== undefined) G.trivia = p.trivia;
     p.teams.forEach(function (name, i) { G.teams[i] = name; });
     save();
     S.h = p.h; S.shield = p.shield; S.turn = p.turn; S.bag = p.bag || []; S.lastLuck = !!p.lastLuck;
@@ -1901,12 +2110,14 @@ dgpDemo.steps([dgpDemo.click('#go-setup'), dgpDemo.click('#start')]);
     paused = true;
     $('pause').hidden = $('quit').hidden = true;
     $('paused').hidden = false; $('unpause').focus();
+    document.querySelectorAll('#ask-media video, #judge-media video').forEach(function (v) { if (!v.paused) { v.pause(); v.dataset.resume = '1'; } });
   }
   function unpause() {
     if (!paused) return;
     paused = false;
     $('paused').hidden = true;
     $('pause').hidden = $('quit').hidden = false;
+    document.querySelectorAll('#ask-media video[data-resume], #judge-media video[data-resume]').forEach(function (v) { delete v.dataset.resume; v.play().catch(function () {}); });
   }
   $('pause').addEventListener('click', pause);
   $('unpause').addEventListener('click', unpause);
