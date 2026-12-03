@@ -967,7 +967,7 @@ body { font-family: 'Rubik', -apple-system, BlinkMacSystemFont, 'Segoe UI', Aria
       <div class="lp3-credit" id="credit-box">
         <button type="button" class="lp3-credit__toggle" id="credit-toggle" aria-expanded="false" aria-controls="credit-row">קוד קופון או זיכוי?</button>
         <div class="lp3-credit__row" id="credit-row" hidden>
-          <input type="text" id="credit-key" class="lp3-pricing-email" placeholder="קוד הזיכוי מהמייל" autocomplete="off" maxlength="12" aria-label="קוד זיכוי">
+          <input type="text" id="credit-key" class="lp3-pricing-email" placeholder="הקוד מהמייל" autocomplete="off" maxlength="12" aria-label="קוד קופון או זיכוי">
           <button type="button" id="credit-apply">הפעלה</button>
         </div>
         <p class="lp3-credit__msg" id="credit-msg" role="status" hidden></p>
@@ -1184,11 +1184,21 @@ body { font-family: 'Rubik', -apple-system, BlinkMacSystemFont, 'Segoe UI', Aria
     creditNote('בודקים...', true);
     postJSON(AFF_BASE + 'quote', { key: key, game: buy.game })
       .then(function (res) {
-        if (res.data.ok && res.data.use > 0) {
+        if (res.data.ok && res.data.promo) {
+          credit = { key: key, use: 0, toPay: res.data.toPay };
+          creditNote('הקוד הופעל! עם הקנייה תקבלו גם את "' + res.data.gift + '" במתנה.', true);
+        } else if (res.data.ok && res.data.coupon) {
+          credit = { key: key, use: res.data.use, toPay: res.data.toPay };
+          creditNote('ההנחה הופעלה: ' + res.data.use + ' ₪ פחות.', true);
+        } else if (res.data.ok && res.data.use > 0) {
           credit = { key: key, use: res.data.use, toPay: res.data.toPay };
           creditNote('הזיכוי הופעל: ' + res.data.use + ' ₪ (היתרה שלכם: ' + res.data.balance + ' ₪).', true);
         } else if (res.data.ok) {
           creditNote('הקוד תקין, אבל אין בו כרגע זיכוי פעיל.', false);
+        } else if (res.status === 404 && res.data.error === 'used') {
+          creditNote('הקוד הזה כבר נוצל.', false);
+        } else if (res.status === 404 && res.data.error === 'expired') {
+          creditNote('תוקף הקוד הסתיים.', false);
         } else if (res.status === 404) {
           creditNote('הקוד לא נמצא. בדקו שהעתקתם אותו נכון מהמייל.', false);
         } else {
@@ -1219,7 +1229,7 @@ body { font-family: 'Rubik', -apple-system, BlinkMacSystemFont, 'Segoe UI', Aria
     if (free) {
       priceEl.textContent = 'מחיר: חינם';
       priceEl.hidden = false;
-    } else if (price && credit) {
+    } else if (price && credit && credit.use > 0) {
       priceEl.innerHTML = '';
       priceEl.appendChild(document.createTextNode('לתשלום: ' + credit.toPay + ' ₪ '));
       var was = document.createElement('s'); was.textContent = price + ' ₪'; priceEl.appendChild(was);
@@ -1318,7 +1328,7 @@ body { font-family: 'Rubik', -apple-system, BlinkMacSystemFont, 'Segoe UI', Aria
         if (res.data.ok && res.data.sent) {
           sending = false; updatePrice(true);
           payLabel.textContent = 'נשלח!';
-          doneEl.textContent = 'הזיכוי כיסה את כל המחיר, והמשחק נשלח למייל ' + email + '. לא מוצאים? בדקו גם בתיקיית הספאם/קידומי מכירות.';
+          doneEl.textContent = 'הקוד כיסה את כל המחיר, והמשחק נשלח למייל ' + email + '. לא מוצאים? בדקו גם בתיקיית הספאם/קידומי מכירות.';
           doneEl.hidden = false;
           credit = null; creditKey.value = ''; creditNote('', true);
           return;
