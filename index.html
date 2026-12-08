@@ -403,6 +403,12 @@ body { font-family: 'Rubik', -apple-system, BlinkMacSystemFont, 'Segoe UI', Aria
 }
 
 #refer-wa[hidden] { display: none !important; }
+/* ---------- Hanukkah coin box strip ---------- */
+.lp3-box-strip { position: relative; z-index: 2; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px 14px;
+  padding: 8px 6vw; text-align: center; text-decoration: none; color: #fff; font-size: 15px; font-weight: 600; line-height: 1.5;
+  background: linear-gradient(97deg, #2e1742, #5a2f7e 50%, #7a45a3); border-bottom: 1px solid rgba(255,255,255,0.12); }
+.lp3-box-strip strong { font-weight: 800; color: #ffd27a; }
+.lp3-box-strip__cta { font-size: 13.5px; font-weight: 800; color: #fff; background: var(--orange); border-radius: 999px; padding: 5px 14px; white-space: nowrap; }
 </style>
 <link rel="stylesheet" href="craft.css">
 <link rel="stylesheet" href="bright.css">
@@ -455,6 +461,11 @@ body { font-family: 'Rubik', -apple-system, BlinkMacSystemFont, 'Segoe UI', Aria
     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8m0 1a1 1 0 0 1 1 -1h16a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-16a1 1 0 0 1 -1 -1z" /><path d="M12 8l0 13" /><path d="M19 12v7a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-7" /><path d="M7.5 8a2.5 2.5 0 0 1 0 -5a4.8 8 0 0 1 4.5 5a4.8 8 0 0 1 4.5 -5a2.5 2.5 0 0 1 0 5" /></svg>
     <span>מתנה מאיתנו: המשחק <strong>"במילים אחרות"</strong> — בחינם!</span>
     <span class="lp3-free-banner__cta">לקבלת המשחק ←</span>
+  </a>
+
+  <a href="#hanukkah-box" class="lp3-box-strip">
+    <span><strong>דמי חנוכה על כל רכישה!</strong> כל קנייה מזכה במטבע מהקופסה, ובכל מטבע מחכה הטבה</span>
+    <span class="lp3-box-strip__cta">לפרטים ←</span>
   </a>
 
   <section class="lp3-hero">
@@ -840,6 +851,21 @@ body { font-family: 'Rubik', -apple-system, BlinkMacSystemFont, 'Segoe UI', Aria
       </details>
     </div>
   </section>
+
+  <section class="lp3-section lp3-section--divider" id="hanukkah-box" aria-label="דמי חנוכה על כל רכישה">
+    <iframe id="hanukkah-box-frame" src="hanukkah-box.html" title="קופסת דמי חנוכה" loading="lazy" scrolling="no" style="display:block;width:100%;height:900px;border:0;background:transparent"></iframe>
+  </section>
+  <script>
+  (function () {
+    var f = document.getElementById('hanukkah-box-frame');
+    function fit() { try { var d = f.contentDocument; if (d && d.body) f.style.height = d.documentElement.scrollHeight + 'px'; } catch (e) {} }
+    f.addEventListener('load', function () {
+      fit(); setTimeout(fit, 800);
+      try { new ResizeObserver(fit).observe(f.contentDocument.documentElement); } catch (e) {}
+    });
+    window.addEventListener('resize', function () { setTimeout(fit, 200); });
+  })();
+  </script>
 
   <section class="lp3-section" id="pricing">
     <div class="lp3-pricing-card reveal-scale">
