@@ -123,6 +123,7 @@ body.hurry .vignette { animation: alarm 0.5s ease-in-out infinite alternate; }
 }
 .panel h2 { margin: 2px 6px 12px; font-size: 19px; font-weight: 600; }
 .panel h2 + .hint { margin: -8px 6px 12px; color: var(--muted); font-size: 14px; }
+.chips + .hint { margin: 8px 6px 4px; color: var(--muted); font-size: 14px; }
 .panel h2:not(:first-child) { margin-top: 22px; }
 
 .player-row {
@@ -153,6 +154,7 @@ body.hurry .vignette { animation: alarm 0.5s ease-in-out infinite alternate; }
 }
 .chip.on { color: #170b33; background: var(--lime); border-color: var(--lime); box-shadow: 0 0 18px rgba(182, 255, 61, 0.45); font-weight: 600; }
 .chip.num { flex: 1; font-size: 20px; }
+#length .chip.num { padding-inline: 4px; font-size: 18px; }
 .chip.num.on { background: var(--cyan); border-color: var(--cyan); box-shadow: 0 0 18px rgba(61, 231, 255, 0.45); }
 textarea {
   width: 100%; min-height: 84px; margin-top: 10px; font: inherit; font-size: 16px; color: var(--ink); resize: vertical;
@@ -304,10 +306,21 @@ body.hurry .watch { animation: jitter 0.12s linear infinite; }
 .link-btn { margin-top: 18px; color: var(--muted); font-size: 16px; text-decoration: underline; }
 #team-box { margin-top: 10px; }
 #team-box[hidden] { display: none; }
+.team-play { margin-top: 12px; }
+.team-play .chip { flex: 1; padding-left: 6px; padding-right: 6px; }
+.team-pick { display: flex; gap: 4px; }
+.team-pick button { width: 26px; height: 26px; border-radius: 50%; background: var(--tc); opacity: 0.25; border: 2px solid transparent; }
+.team-pick button.on { opacity: 1; border-color: #fff; }
 .team-hint { margin: 14px 6px 10px !important; color: var(--muted); font-size: 14px; }
 .team-count .chip.num { font-size: 16px; padding: 10px 4px; }
 .team-count[hidden] { display: none; }
 #rules { z-index: 8; }
+#standings { z-index: 8; }
+.intro-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 22px; }
+.standings-card { text-align: center; }
+.standings-card .ranking { width: 100%; margin: 12px 0 4px; text-align: right; }
+.standings-card .rank-row { animation-delay: 0s; }
+.standings-card .chunky { width: 100%; margin-top: 14px; }
 .rules-card {
   width: min(560px, 100%); max-height: 100%; overflow-y: auto; text-align: right;
   background: linear-gradient(180deg, #2a1a6a, #170f45); border: 1px solid rgba(255, 255, 255, 0.18);
@@ -337,6 +350,16 @@ body.hurry .watch { animation: jitter 0.12s linear infinite; }
   background: rgba(0, 0, 0, 0.25); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 999px; padding: 9px 16px;
 }
 .cheer-add .chip { color: var(--cyan); }
+/* own questions: each one is an editable line with × to delete */
+.own-box { margin-top: 10px; }
+.own-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.own-row input {
+  flex: 1; min-width: 0; font: inherit; font-size: 16px; color: var(--ink); outline: none;
+  background: rgba(0, 0, 0, 0.25); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 14px; padding: 9px 14px;
+}
+.own-row input:focus { border-color: var(--cyan); }
+.own-row button { width: 34px; height: 34px; border-radius: 50%; font-size: 20px; color: var(--muted); background: rgba(255, 255, 255, 0.07); flex: none; }
+.own-row button:hover { color: var(--pink); }
 
 /* Always-visible exit during a game; the game is saved and can be continued later. */
 .exit-btn {
@@ -356,6 +379,8 @@ body.in-game .screen { padding-bottom: calc(max(10px, env(safe-area-inset-bottom
   background: rgba(255, 200, 61, 0.12); border: 2px solid var(--gold); font-size: 18px;
 }
 .resume[hidden] { display: none; }
+.ready-save { margin-top: 14px; text-align: center; }
+.ready-save[hidden] { display: none; }
 .resume .btn-go { width: 100%; margin-top: 12px; }
 
 .list-btn { width: 100%; margin-top: 10px; font-size: 16px; }
@@ -375,7 +400,7 @@ body.in-game .screen { padding-bottom: calc(max(10px, env(safe-area-inset-bottom
 .qlist-card #qlist-restore[hidden] { display: none; }
 
 /* ================= End ================= */
-#end { justify-content: center; gap: 16px; overflow-y: auto; }
+#end { justify-content: safe center; gap: 16px; overflow-y: auto; }
 #end .title-3d { font-size: clamp(40px, 11vw, 66px); }
 .podium { display: flex; align-items: flex-end; gap: 10px; margin-top: 30px; }
 .podium .col { width: min(28vw, 140px); display: flex; flex-direction: column; align-items: center; }
@@ -394,6 +419,26 @@ body.in-game .screen { padding-bottom: calc(max(10px, env(safe-area-inset-bottom
 .podium .p3 .block { height: 85px; }
 @keyframes rise { from { transform: scaleY(0); } }
 .rest { color: var(--muted); font-size: 17px; text-align: center; }
+/* team games with named players: every player's own score, as a list with stars beside the team podium */
+.end-main { display: flex; flex-direction: column; align-items: center; gap: 22px; width: 100%; }
+.end-teams { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+@media (min-width: 820px) { .end-main { flex-direction: row; justify-content: center; align-items: flex-end; gap: 48px; } }
+.ranking { width: min(380px, 100%); padding: 16px 16px 10px; border-radius: 22px; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.12); }
+.ranking[hidden] { display: none; }
+.ranking h3 { margin: 0 0 10px; text-align: center; font-size: 18px; font-weight: 600; color: var(--gold); }
+.rank-row { display: flex; align-items: center; gap: 10px; padding: 8px 6px; border-radius: 14px; opacity: 0; animation: rankin 0.45s ease-out forwards; }
+.rank-row + .rank-row { border-top: 1px solid rgba(255, 255, 255, 0.07); }
+.rank-row.first { background: rgba(255, 212, 71, 0.12); box-shadow: inset 0 0 0 1px rgba(255, 212, 71, 0.5); }
+.rank-row .num { width: 22px; text-align: center; font-size: 17px; font-weight: 700; color: var(--muted); flex: none; }
+.rank-row.first .num { color: var(--gold); }
+.rank-row .avatar { --size: 34px; box-shadow: none; flex: none; font-size: 16px; }
+.rank-row .who { flex: 1; min-width: 0; }
+.rank-row .nm { font-size: 18px; font-weight: 600; line-height: 1.2; }
+.rank-row .stars { display: flex; flex-wrap: wrap; gap: 2px; margin-top: 3px; min-height: 14px; }
+.rank-row .stars svg { width: 14px; height: 14px; fill: var(--gold); filter: drop-shadow(0 0 4px rgba(255, 212, 71, 0.6)); }
+.rank-row .stars .more { font-size: 13px; color: var(--gold); margin-inline-start: 3px; line-height: 14px; }
+.rank-row .sc { font-size: 22px; font-weight: 700; flex: none; min-width: 26px; text-align: center; }
+@keyframes rankin { from { opacity: 0; transform: translateX(-24px); } to { opacity: 1; transform: none; } }
 .end-actions { display: flex; flex-direction: column; gap: 12px; width: min(420px, 100%); margin-top: 6px; }
 </style>
 </head>
@@ -532,6 +577,11 @@ dgpDemo.steps([
       <button type="button" class="chip num" data-teams="3">3 קבוצות</button>
       <button type="button" class="chip num" data-teams="4">4 קבוצות</button>
     </div>
+    <p class="hint team-hint">איך עונים?</p>
+    <div class="chips team-play">
+      <button type="button" class="chip" data-team-play="together">כל הקבוצה עונה יחד</button>
+      <button type="button" class="chip" data-team-play="players">שחקן אחד בכל תור</button>
+    </div>
     <p class="hint team-hint">שמות הקבוצות (אפשר לשנות)</p>
     <div id="teams"></div>
     </div>
@@ -547,14 +597,25 @@ dgpDemo.steps([
       <button type="button" class="chip on" id="opt-general">שאלות כלליות</button>
       <button type="button" class="chip" id="opt-custom">שאלות משלנו</button>
     </div>
+    <p class="hint">אפשר לבחור סוג אחד או כמה. למשל רק "עלינו ועל המשפחה", או רק "שאלות כלליות".</p>
     <button type="button" class="btn-soft list-btn" id="open-qlist">רשימת השאלות – אפשר למחוק</button>
-    <textarea id="custom" hidden placeholder="שאלה בכל שורה. לדוגמה: 3 מקומות שטיילנו בהם יחד"></textarea>
+    <textarea id="custom" hidden></textarea>
+    <div id="own-box" class="own-box" hidden>
+      <div id="own-list"></div>
+      <div class="cheer-add">
+        <input id="own-input" type="text" placeholder="כתבו שאלה חדשה">
+        <button id="own-add" class="chip" type="button">+ הוספה</button>
+      </div>
+    </div>
 
     <h2>כמה שאלות?</h2>
     <div class="chips" id="length">
       <button type="button" class="chip num" data-n="10">10</button>
       <button type="button" class="chip num on" data-n="20">20</button>
       <button type="button" class="chip num" data-n="30">30</button>
+      <button type="button" class="chip num" data-n="40">40</button>
+      <button type="button" class="chip num" data-n="50">50</button>
+      <button type="button" class="chip num" data-n="999">הכול</button>
     </div>
 
     <h2>מה אומרים כשמצליחים?</h2>
@@ -567,6 +628,10 @@ dgpDemo.steps([
 
     <button id="start" class="chunky btn-go" type="button">מתחילים</button>
     <p id="setup-msg" class="setup-msg"></p>
+    <div class="ready-save" id="ready-save" hidden>
+      <button type="button" class="btn-soft list-btn" id="save-ready">💾 שמירת המשחק המוכן</button>
+      <p class="hint" id="ready-save-text">רוצים לשחק במחשב אחר (למשל מחשב שמחובר למקרן)? לחצו „שמירת המשחק המוכן", העתיקו את הקובץ שנשמר לדיסק און קי ופתחו אותו שם – כל ההכנה תהיה בפנים.</p>
+    </div>
   </div>
 </section>
 
@@ -610,8 +675,13 @@ dgpDemo.steps([
 <!-- ================= End ================= -->
 <section id="end" class="screen">
   <h1 class="title-3d" id="end-title"></h1>
-  <div class="podium" id="podium"></div>
-  <div class="rest" id="rest"></div>
+  <div class="end-main">
+    <div class="end-teams">
+      <div class="podium" id="podium"></div>
+      <div class="rest" id="rest"></div>
+    </div>
+    <div class="ranking" id="ranking" hidden></div>
+  </div>
   <div class="end-actions">
     <button id="again" class="chunky btn-go" type="button">עוד סיבוב</button>
     <button id="to-setup" class="btn-soft" type="button">לשנות הגדרות</button>
@@ -625,9 +695,12 @@ dgpDemo.steps([
   <div class="who" id="intro-name"></div>
   <div class="passed" id="intro-passed" hidden>השאלה עברה אליך – בלי לחזור על תשובות!</div>
   <button class="chunky btn-go" id="ready" type="button"></button>
-  <button class="link-btn" type="button" data-rules>איך משחקים?</button>
+  <div class="intro-links">
+    <button class="link-btn" type="button" id="open-standings">התוצאות עד עכשיו</button>
+    <button class="link-btn" type="button" data-rules>איך משחקים?</button>
+  </div>
 </div>
-<button id="btn-exit" class="exit-btn" type="button">יציאה</button>
+<button id="btn-exit" class="exit-btn" type="button">עצור</button>
 
 <div class="overlay" id="qlist">
   <div class="rules-card qlist-card">
@@ -648,15 +721,94 @@ dgpDemo.steps([
       <li>על כל תשובה טובה מדליקים <b>נורה</b>. שלוש נורות = <b>נקודה!</b></li>
       <li>לא הספקת? <b>אותה שאלה עוברת לבא בתור</b> – ואסור לחזור על תשובות שכבר נאמרו.</li>
       <li>שאלה על מישהו מהמשפחה? <b>הוא מחליט</b> אם התשובה נכונה. אם הוא לא משחק – כולם מצביעים.</li>
-      <li>במשחק <b>קבוצה מול קבוצה</b> – הקבוצות משחקות לסירוגין, וכל הקבוצה עונה יחד.</li>
+      <li>במשחק <b>קבוצה מול קבוצה</b> – הקבוצות משחקות לסירוגין, וכל הקבוצה עונה יחד. אפשר גם לשייך שחקנים לקבוצות – ואז בכל תור עונה שחקן אחר, והנקודה הולכת לקבוצה שלו.</li>
       <li>כשהשאלות נגמרות – מי שצבר <b>הכי הרבה נקודות</b> מנצח!</li>
     </ol>
     <button class="chunky btn-go" type="button" id="rules-close">הבנתי</button>
   </div>
 </div>
+<div class="overlay" id="standings">
+  <div class="rules-card standings-card">
+    <h2 class="title-3d">התוצאות עד עכשיו</h2>
+    <div class="ranking" id="standings-sides"></div>
+    <div class="ranking" id="standings-people" hidden></div>
+    <button class="chunky btn-go" type="button" id="standings-close">להמשיך לשחק</button>
+  </div>
+</div>
 <div class="overlay" id="launch"><div class="count" id="launch-count"></div></div>
 <div class="overlay" id="result"><div class="burst"></div><div class="avatar" id="result-avatar"></div><div class="big" id="result-big"></div><div class="small" id="result-small"></div></div>
 
+<script>
+/* "שמירת המשחק המוכן": the whole preparation travels inside a copy of this file.
+   Runs before the game, so a preparation saved inside this file is in the browser before the game reads it. */
+(function () {
+  'use strict';
+  var PREFIX = 'shalosh-shtaim-achat-screen-', DONE = 'dgp-shalosh-shtaim-achat-imported', ID = 'dgp-saved-game', me = document.currentScript;
+  /** This computer has a preparation of its own: players' names, own questions, or a stopped game. */
+  function ownPreparation() {
+    var s = null;
+    try { s = JSON.parse(localStorage.getItem(PREFIX + 'v5') || 'null'); } catch (e) {}
+    var named = s && Array.isArray(s.players) && s.players.some(function (p) { return p && String(p.name || '').trim(); });
+    return !!(named || (s && String(s.customText || '').trim()) || localStorage.getItem(PREFIX + 'game-v2'));
+  }
+  function ours() { return Object.keys(localStorage).filter(function (k) { return k.indexOf(PREFIX) === 0; }); }
+
+  /* An untouched copy of the page, taken before the game changes it. */
+  var pristine = { html: document.documentElement.cloneNode(false), head: document.head.cloneNode(true), body: document.body.cloneNode(false), nodes: [] };
+  for (var n = document.body.firstChild; n && n !== me; n = n.nextSibling) if (n.id !== ID) pristine.nodes.push(n.cloneNode(true));
+
+  function pageWith(payload) {
+    var html = pristine.html.cloneNode(false), body = pristine.body.cloneNode(false);
+    html.appendChild(pristine.head.cloneNode(true));
+    html.appendChild(document.createTextNode('\n'));
+    pristine.nodes.forEach(function (x) { body.appendChild(x.cloneNode(true)); });
+    var box = document.createElement('script');
+    box.type = 'application/json'; box.id = ID;
+    box.textContent = JSON.stringify(payload).replace(/</g, '\\u003c');
+    body.appendChild(box);
+    /* From here on the file holds only the game's scripts, which the game never changes. */
+    for (var x = me; x; x = x.nextSibling) {
+      if (x.nodeType === 3 || x.nodeType === 8 || /^(SCRIPT|STYLE|TEMPLATE)$/.test(x.nodeName)) body.appendChild(x.cloneNode(true));
+    }
+    html.appendChild(body);
+    return '<!DOCTYPE html>\n' + html.outerHTML;
+  }
+
+  window.DGPSavedCopy = {
+    hasPreparation: ownPreparation,
+    /** Downloads "<name> - המשחק המוכן.html" with everything prepared on this computer inside. */
+    download: function (name) {
+      var items = {};
+      ours().forEach(function (k) { items[k] = localStorage.getItem(k); });
+      var payload = { v: 1, stamp: Date.now() + '-' + Math.random().toString(36).slice(2), items: items };
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([pageWith(payload)], { type: 'text/html' }));
+      a.download = name + ' - המשחק המוכן.html';
+      document.body.appendChild(a); a.click(); a.remove();
+      try { localStorage.setItem(DONE, payload.stamp); } catch (e) {}
+    }
+  };
+
+  /* Load the preparation saved inside this file, once (asking first if this computer has its own). */
+  var box = document.getElementById(ID), payload = null;
+  try { payload = box && JSON.parse(box.textContent); } catch (e) {}
+  if (!payload || !payload.items) return;
+  try {
+    if (localStorage.getItem(DONE) === payload.stamp) return;
+    if (ownPreparation() && !window.confirm('בקובץ הזה שמור משחק מוכן. לטעון אותו?\nההכנה שכבר נמצאת במחשב הזה תוחלף.')) return;
+    var before = {};
+    ours().forEach(function (k) { before[k] = localStorage.getItem(k); localStorage.removeItem(k); });
+    try {
+      Object.keys(payload.items).forEach(function (k) { if (k.indexOf(PREFIX) === 0) localStorage.setItem(k, payload.items[k]); });
+      localStorage.setItem(DONE, payload.stamp);
+    } catch (e) {
+      ours().forEach(function (k) { localStorage.removeItem(k); });
+      Object.keys(before).forEach(function (k) { try { localStorage.setItem(k, before[k]); } catch (e2) {} });
+      window.alert('אין מספיק מקום בדפדפן הזה כדי לטעון את המשחק המוכן.');
+    }
+  } catch (e) {}
+})();
+</script>
 <script>
 const PERSON_TEMPLATES = [
   ['3 דברים ש{n} תמיד אומר', '3 דברים ש{n} תמיד אומרת'],
@@ -732,7 +884,7 @@ const RING = 2 * Math.PI * 182;
 
 const $ = id => document.getElementById(id);
 const game = { sides: [], deck: [], total: 0, asked: 0, turn: 0, passes: 0, question: '', phase: 'idle', timer: 0, lit: 0 };
-const setup = { mode: 'solo', teams: 2, teamNames: [], players: [], family: true, general: true, custom: false, count: 20, cheers: DEFAULT_CHEERS.slice(), removed: [] };
+const setup = { mode: 'solo', teams: 2, teamPlay: 'together', teamNames: [], players: [], family: true, general: true, custom: false, count: 20, cheers: DEFAULT_CHEERS.slice(), removed: [] };
 const TEAMS = [
   { name: 'הכחולים', color: '#3de7ff' },
   { name: 'הורודים', color: '#ff3d8b' },
@@ -810,6 +962,9 @@ const sound = {
 
 /* ================= Setup ================= */
 function isTeams() { return setup.mode === 'teams'; }
+// Team mode where each player belongs to a team and the team's players answer in turns.
+function hasTeamPlayers() { return isTeams() && setup.teamPlay === 'players'; }
+function teamOf(player, index) { return (player.team ?? index) % setup.teams; }
 
 function initial(name) { return (name || '').trim().charAt(0) || '?'; }
 
@@ -819,11 +974,12 @@ function teamName(index) { return (setup.teamNames[index] || '').trim() || TEAMS
 function renderSetupPlayers() {
   const box = $('players');
   box.innerHTML = '';
-  $('players-title').textContent = isTeams() ? 'על מי שואלים?' : 'מי משחק?';
-  $('players-hint').textContent = isTeams()
+  const namesOnly = isTeams() && !hasTeamPlayers();
+  $('players-title').textContent = namesOnly ? 'על מי שואלים?' : 'מי משחק?';
+  $('players-hint').textContent = namesOnly
     ? 'לא חובה: שמות בני המשפחה לשאלות האישיות'
-    : 'שם, ובן או בת – כדי שהשאלות ייכתבו נכון';
-  $('add-player').textContent = isTeams() ? '+ עוד שם' : '+ עוד שחקן';
+    : hasTeamPlayers() ? 'שם, בן או בת, ולאיזו קבוצה (לפי הצבע)' : 'שם, ובן או בת – כדי שהשאלות ייכתבו נכון';
+  $('add-player').textContent = namesOnly ? '+ עוד שם' : '+ עוד שחקן';
   setup.players.forEach((player, index) => {
     player.color = COLORS[index % COLORS.length];
     const row = el('div', 'player-row');
@@ -833,7 +989,7 @@ function renderSetupPlayers() {
 
     const name = el('input');
     name.type = 'text';
-    name.placeholder = isTeams() ? 'שם' : 'שם השחקן';
+    name.placeholder = namesOnly ? 'שם' : 'שם השחקן';
     name.maxLength = 12;
     name.value = player.name;
     name.addEventListener('input', () => { player.name = name.value; badge.textContent = initial(player.name); saveSetup(); });
@@ -851,7 +1007,22 @@ function renderSetupPlayers() {
     remove.title = 'הסרה';
     remove.addEventListener('click', () => { setup.players.splice(index, 1); renderSetupPlayers(); saveSetup(); });
 
-    row.append(badge, name, gender, remove);
+    row.append(badge, name, gender);
+    if (hasTeamPlayers()) {
+      const team = teamOf(player, index);
+      row.style.setProperty('--pc', TEAMS[team].color);
+      const pick = el('div', 'team-pick');
+      for (let t = 0; t < setup.teams; t++) {
+        const b = el('button', t === team ? 'on' : '');
+        b.type = 'button';
+        b.title = teamName(t);
+        b.style.setProperty('--tc', TEAMS[t].color);
+        b.addEventListener('click', () => { player.team = t; renderSetupPlayers(); saveSetup(); });
+        pick.appendChild(b);
+      }
+      row.appendChild(pick);
+    }
+    row.append(remove);
     box.appendChild(row);
   });
   $('add-player').hidden = setup.players.length >= COLORS.length;
@@ -870,6 +1041,7 @@ function renderTeams() {
     name.maxLength = 14;
     name.value = setup.teamNames[i] || '';
     name.addEventListener('input', () => { setup.teamNames[i] = name.value; saveSetup(); });
+    name.addEventListener('change', renderSetupPlayers);
     row.append(badge, name);
     box.appendChild(row);
   }
@@ -879,10 +1051,11 @@ function renderSetupOptions() {
   document.querySelectorAll('[data-mode]').forEach(b => b.classList.toggle('on', b.dataset.mode === setup.mode));
   document.querySelectorAll('[data-teams]').forEach(b => b.classList.toggle('on', Number(b.dataset.teams) === setup.teams));
   $('team-box').hidden = !isTeams();
+  document.querySelectorAll('[data-team-play]').forEach(b => b.classList.toggle('on', b.dataset.teamPlay === setup.teamPlay));
   $('opt-family').classList.toggle('on', setup.family);
   $('opt-general').classList.toggle('on', setup.general);
   $('opt-custom').classList.toggle('on', setup.custom);
-  $('custom').hidden = !setup.custom;
+  $('own-box').hidden = !setup.custom;
   document.querySelectorAll('#length .chip').forEach(b => b.classList.toggle('on', Number(b.dataset.n) === setup.count));
 }
 
@@ -890,6 +1063,7 @@ function saveSetup() {
   try {
     localStorage.setItem(SAVE_KEY, JSON.stringify({ ...setup, customText: $('custom').value }));
   } catch (e) { /* storage unavailable */ }
+  renderReadySave();
 }
 
 function loadSetup() {
@@ -899,6 +1073,7 @@ function loadSetup() {
     Object.assign(setup, {
       family: data.family !== false, general: data.general !== false, custom: !!data.custom, count: data.count || 20,
       mode: data.mode === 'teams' ? 'teams' : 'solo', teams: data.teams || 2,
+      teamPlay: data.teamPlay === 'players' ? 'players' : 'together',
       teamNames: Array.isArray(data.teamNames) ? data.teamNames : [],
       cheers: Array.isArray(data.cheers) ? data.cheers : DEFAULT_CHEERS.slice(),
       removed: Array.isArray(data.removed) ? data.removed : []
@@ -913,6 +1088,7 @@ function loadSetup() {
   renderTeams();
   renderSetupOptions();
   renderCheers();
+  renderOwnQuestions();
 }
 
 function renderCheers() {
@@ -938,20 +1114,67 @@ function addCheer() {
   saveSetup();
 }
 
+/* ---------- Own questions: a list of lines, kept in the hidden #custom field (one per line) ---------- */
+function ownQuestions() { return $('custom').value.split('\n').map(l => l.trim()).filter(Boolean); }
+function setOwnQuestions(list) { $('custom').value = list.join('\n'); saveSetup(); }
+
+// The rows on screen are the truth while editing: read them in order, skip empty ones.
+function saveOwnRows() {
+  setOwnQuestions([...$('own-list').querySelectorAll('input')].map(i => i.value.trim()).filter(Boolean));
+}
+
+function renderOwnQuestions() {
+  const box = $('own-list');
+  box.innerHTML = '';
+  ownQuestions().forEach(text => {
+    const row = el('div', 'own-row');
+    const input = document.createElement('input');
+    input.type = 'text';
+    input.value = text;
+    input.setAttribute('aria-label', 'עריכת השאלה');
+    input.addEventListener('input', saveOwnRows);
+    input.addEventListener('blur', () => { if (!input.value.trim()) renderOwnQuestions(); });
+    const remove = el('button', '', '×');
+    remove.type = 'button';
+    remove.title = 'מחיקה';
+    remove.addEventListener('click', () => { row.remove(); saveOwnRows(); });
+    row.append(input, remove);
+    box.appendChild(row);
+  });
+}
+
+function addOwnQuestion() {
+  const text = $('own-input').value.trim();
+  if (!text) return;
+  setOwnQuestions([...ownQuestions(), text]);
+  $('own-input').value = '';
+  renderOwnQuestions();
+  $('own-input').focus();
+}
+
 /* ================= Questions ================= */
 function stripThree(text) { return text.replace(/^3\s+/, ''); }
 
 // Each question carries a key: personal questions share their template's key, so deleting one removes it for every name.
+// Personal questions come in rounds (every name once, then every name again); `round` keeps that order.
 function personQuestions(players) {
-  const decks = players.map(() => shuffle(PERSON_TEMPLATES));
+  const people = shuffle(players);
+  const decks = people.map(() => shuffle(PERSON_TEMPLATES).filter(tpl => isKept({ key: tpl[0] })));
   const questions = [];
-  for (let round = 0; round < PERSON_TEMPLATES.length; round++) {
-    players.forEach((p, i) => {
-      const template = decks[i][round];
-      questions.push({ text: template[p.gender === 'f' ? 1 : 0].replace('{n}', p.name), key: template[0] });
-    });
-  }
+  decks.forEach((deck, i) => deck.forEach((template, round) => {
+    const p = people[i];
+    questions.push({ text: template[p.gender === 'f' ? 1 : 0].replace('{n}', p.name), key: template[0], name: p.name, round: round * people.length + i });
+  }));
   return questions;
+}
+
+// Shuffling moves questions around; this puts the personal ones back in round order, in the same places.
+function keepRounds(questions) {
+  const slots = questions.map((q, i) => i).filter(i => questions[i].round !== undefined);
+  const personal = slots.map(i => questions[i]).sort((a, b) => a.round - b.round);
+  const result = questions.slice();
+  slots.forEach((slot, j) => { result[slot] = personal[j]; });
+  return result;
 }
 
 function asQuestions(texts) { return texts.map(text => ({ text, key: text })); }
@@ -959,12 +1182,15 @@ function asQuestions(texts) { return texts.map(text => ({ text, key: text })); }
 function isKept(q) { return !setup.removed.includes(q.key); }
 
 function buildDeck(players, wanted) {
-  const custom = setup.custom ? asQuestions($('custom').value.split('\n').map(l => l.trim()).filter(Boolean)) : [];
-  const family = setup.family ? shuffle([...personQuestions(players), ...asQuestions(FAMILY_QUESTIONS)]).filter(isKept) : [];
+  // Own questions are shuffled too, so a long list gives a different mix every game.
+  const custom = setup.custom ? shuffle(asQuestions($('custom').value.split('\n').map(l => l.trim()).filter(Boolean))) : [];
+  const family = setup.family ? keepRounds(shuffle([...personQuestions(players), ...asQuestions(FAMILY_QUESTIONS)])).filter(isKept) : [];
   const general = setup.general ? shuffle(asQuestions(GENERAL_QUESTIONS)).filter(isKept) : [];
-  const familyQuota = general.length ? Math.round(wanted * 2 / 3) : wanted;
-  const chosen = [...custom, ...family.slice(0, Math.max(0, familyQuota - custom.length))];
-  return shuffle([...chosen, ...general].slice(0, wanted)).map(q => ({ ...q, text: stripThree(q.text) }));
+  // With general questions on, a third of the game is general; own + family questions fill the rest.
+  const own = [...custom, ...family];
+  const ownCount = general.length ? Math.min(own.length, Math.round(wanted * 2 / 3)) : own.length;
+  const picked = [...own.slice(0, ownCount), ...general, ...own.slice(ownCount)].slice(0, wanted);
+  return keepRounds(shuffle(picked)).map(q => ({ ...q, text: stripThree(q.text) }));
 }
 
 /* ---------- Question list (delete / restore) ---------- */
@@ -1019,7 +1245,16 @@ function makeSides(players) {
   if (!isTeams()) {
     return players.map(p => ({ name: p.name, color: p.color, gender: p.gender, score: 0 }));
   }
-  return TEAMS.slice(0, setup.teams).map((t, i) => ({ name: teamName(i), color: t.color, isTeam: true, score: 0 }));
+  const teams = TEAMS.slice(0, setup.teams).map((t, i) => ({ name: teamName(i), color: t.color, isTeam: true, score: 0 }));
+  if (hasTeamPlayers()) {
+    setup.players.forEach((p, i) => {
+      if (!p.name.trim()) return;
+      const team = teams[teamOf(p, i)];
+      (team.members = team.members || []).push({ name: p.name.trim(), gender: p.gender });
+      team.next = 0;
+    });
+  }
+  return teams;
 }
 
 // Falls back to the built-in list if every cheer was deleted.
@@ -1030,11 +1265,23 @@ function randomCheer() {
 
 function sideLabel(side) { return side.isTeam ? 'קבוצת ' + side.name : side.name; }
 
+// The player who answers for this side now: a team member in turn, or nobody (the whole team).
+function answerer(side) { return side.members ? side.members[side.next % side.members.length] : null; }
+
+function turnLabel(side) {
+  const who = answerer(side);
+  return who ? `${who.name} – ${sideLabel(side)}` : sideLabel(side);
+}
+
 function startGame() {
   const players = setup.players.filter(p => p.name.trim()).map(p => ({ ...p, name: p.name.trim() }));
   const sides = makeSides(players);
   if (sides.length < 2) {
     $('setup-msg').textContent = 'צריך לפחות 2 שחקנים עם שם';
+    return;
+  }
+  if (hasTeamPlayers() && sides.some(s => !s.members)) {
+    $('setup-msg').textContent = 'בכל קבוצה צריך לפחות שחקן אחד';
     return;
   }
   const deck = buildDeck(players, setup.count);
@@ -1049,10 +1296,19 @@ function startGame() {
 
 function currentSide() { return game.sides[game.turn % game.sides.length]; }
 
+// Nobody is asked a personal question about themselves.
+function isAbout(question, side) {
+  const who = side.isTeam ? answerer(side) : side;
+  return !!who && question.name === who.name;
+}
+
 // Moves to the next question; false when the questions ran out.
 function nextQuestion() {
   if (!game.deck.length) { game.finished = true; return false; }
-  game.question = game.deck.shift();
+  // When every question left is about this player (end of game), the turn moves on.
+  for (let i = 1; i < game.sides.length && game.deck.every(q => isAbout(q, currentSide())); i++) game.turn++;
+  const index = Math.max(0, game.deck.findIndex(q => !isAbout(q, currentSide())));
+  game.question = game.deck.splice(index, 1)[0];
   game.asked++;
   game.passes = 0;
   return true;
@@ -1075,7 +1331,18 @@ function clearGame() {
   try { localStorage.removeItem(GAME_KEY); } catch (e) { /* storage unavailable */ }
 }
 
+/* "שמירת המשחק המוכן": shown once there is something prepared to take to another computer. */
+function renderReadySave() {
+  $('ready-save').hidden = !(window.DGPSavedCopy && window.DGPSavedCopy.hasPreparation());
+}
+$('save-ready').addEventListener('click', () => {
+  saveSetup();
+  window.DGPSavedCopy.download('שלוש-שתיים-אחת!');
+  $('ready-save-text').textContent = 'הקובץ נשמר בתיקיית ההורדות. מעתיקים אותו לדיסק און קי ופותחים בכל מחשב – הכול שם.';
+});
+
 function renderResume() {
+  renderReadySave();
   const saved = loadGame();
   $('resume').hidden = !saved;
   if (saved) $('resume-text').textContent = `יש משחק באמצע – שאלה ${saved.asked} מתוך ${saved.total}`;
@@ -1114,8 +1381,9 @@ function showTurn() {
   document.documentElement.style.setProperty('--pc', side.color);
   document.body.classList.remove('hurry');
 
-  setAvatar($('now-avatar'), side);
-  $('now-name').textContent = side.name;
+  const who = answerer(side);
+  setAvatar($('now-avatar'), who ? { name: who.name, color: side.color } : side);
+  $('now-name').textContent = who ? who.name : side.name;
   $('q-count').textContent = `${game.asked}/${game.total}`;
   $('q-text').innerHTML = '<span class="mystery">???</span>';
   $('q-delete').hidden = true;
@@ -1127,8 +1395,8 @@ function showTurn() {
   $('judge').className = 'judge off';
   renderScores();
 
-  setAvatar($('intro-avatar'), side);
-  $('intro-name').textContent = sideLabel(side);
+  setAvatar($('intro-avatar'), who ? { name: who.name, color: side.color } : side);
+  $('intro-name').textContent = turnLabel(side);
   $('intro-passed').hidden = game.passes === 0;
   $('ready').textContent = 'אפשר להתחיל';
   showOverlay('intro');
@@ -1234,10 +1502,13 @@ function judge(success) {
   stopClock();
   game.phase = 'result';
   const side = currentSide();
+  const member = answerer(side);
+  if (side.members) side.next++;
   game.turn++;
 
   if (success) {
     side.score++;
+    if (member) member.score = (member.score || 0) + 1;
     const more = nextQuestion();
     saveGame();
     sound.win();
@@ -1248,10 +1519,11 @@ function judge(success) {
 
   sound.fail();
   game.passes++;
+  if (isAbout(game.question, currentSide())) { const skip = currentSide(); if (skip.members) skip.next++; game.turn++; game.passes++; }
   if (game.passes < game.sides.length) {
     saveGame();
     const next = currentSide();
-    showResult('bad', next, 'אוי!', `השאלה עוברת ל${sideLabel(next)}`, showTurn);
+    showResult('bad', next, 'אוי!', `השאלה עוברת ל${turnLabel(next)}`, showTurn);
   } else {
     const more = nextQuestion();
     saveGame();
@@ -1320,9 +1592,49 @@ function endGame() {
     podium.appendChild(col);
   });
   $('rest').textContent = ranked.slice(3).map(p => `${p.name}: ${p.score}`).join('   ');
+  renderRanking();
   showScreen('end');
   sound.fanfare();
   confetti(top.color, 140);
+}
+
+// Team game with named players: besides the team podium, a list of every player with a star per success.
+const STAR_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg>';
+const MAX_STARS = 12;
+function teamPeople() {
+  return game.sides.flatMap(side => (side.members || []).map(m => ({ ...m, color: side.color, score: m.score || 0 })));
+}
+
+// A ranked list: place, colour circle, name, a star per point, score. Ties share a place.
+function fillRanking(box, title, entries, delay) {
+  box.innerHTML = '';
+  box.hidden = !entries.length;
+  if (!entries.length) return;
+  const people = entries.slice().sort((a, b) => b.score - a.score);
+  box.appendChild(el('h3', '', title));
+  let rank = 0;
+  people.forEach((m, i) => {
+    if (i === 0 || m.score < people[i - 1].score) rank = i + 1;
+    const row = el('div', 'rank-row' + (rank === 1 && m.score > 0 ? ' first' : ''));
+    row.style.animationDelay = (delay + i * 0.12) + 's';
+    const stars = el('div', 'stars');
+    stars.innerHTML = STAR_SVG.repeat(Math.min(m.score, MAX_STARS));
+    if (m.score > MAX_STARS) stars.appendChild(el('span', 'more', '+' + (m.score - MAX_STARS)));
+    const who = el('div', 'who');
+    who.append(el('div', 'nm', m.name), stars);
+    row.append(el('div', 'num', rank), avatarEl(m), who, el('div', 'sc', m.score));
+    box.appendChild(row);
+  });
+}
+
+function renderRanking() { fillRanking($('ranking'), 'הדירוג האישי', teamPeople(), 0.9); }
+
+// Between turns (the clock is not running): a look at the scores, then straight back to the same turn.
+function showStandings() {
+  const teams = game.sides.some(side => side.isTeam);
+  fillRanking($('standings-sides'), teams ? 'הקבוצות' : 'השחקנים', game.sides, 0.05);
+  fillRanking($('standings-people'), 'הדירוג האישי', teamPeople(), 0.2);
+  $('standings').classList.add('on');
 }
 
 /* ================= Wiring ================= */
@@ -1365,11 +1677,18 @@ document.querySelectorAll('#length .chip').forEach(b => b.addEventListener('clic
   renderSetupOptions();
   saveSetup();
 }));
-$('custom').addEventListener('input', saveSetup);
+$('own-add').addEventListener('click', addOwnQuestion);
+$('own-input').addEventListener('keydown', e => { if (e.key === 'Enter') addOwnQuestion(); });
 $('cheer-add').addEventListener('click', addCheer);
 $('cheer-input').addEventListener('keydown', e => { if (e.key === 'Enter') addCheer(); });
 document.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => {
   setup.mode = b.dataset.mode;
+  renderSetupOptions();
+  renderSetupPlayers();
+  saveSetup();
+}));
+document.querySelectorAll('[data-team-play]').forEach(b => b.addEventListener('click', () => {
+  setup.teamPlay = b.dataset.teamPlay;
   renderSetupOptions();
   renderSetupPlayers();
   saveSetup();
@@ -1386,6 +1705,8 @@ document.querySelectorAll('[data-rules]').forEach(b => b.addEventListener('click
   $('rules').classList.add('on');
 }));
 $('rules-close').addEventListener('click', () => { $('rules').classList.remove('on'); }); 
+$('open-standings').addEventListener('click', showStandings);
+$('standings-close').addEventListener('click', () => { $('standings').classList.remove('on'); });
 $('start').addEventListener('click', startGame);
 $('ready').addEventListener('click', launch);
 document.querySelectorAll('.bulb').forEach((b, i) => b.addEventListener('click', () => lightBulb(i)));
