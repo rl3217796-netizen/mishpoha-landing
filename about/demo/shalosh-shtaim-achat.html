@@ -254,6 +254,10 @@ body.hurry .watch { animation: jitter 0.12s linear infinite; }
 .score b { font-size: 18px; min-width: 14px; text-align: center; }
 .score.now { border-color: var(--pc); box-shadow: 0 0 12px var(--pc); }
 .score.bump { animation: pop 0.5s cubic-bezier(.2, 1.8, .4, 1); }
+/* many players: one row that scrolls sideways instead of a wall of chips */
+.scores.many { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; padding: 6px 4px; scrollbar-width: thin; }
+.scores.many .score { flex: none; }
+#length-hint { margin: 8px 6px 0; color: var(--gold); font-size: 14px; }
 
 /* ================= Overlays ================= */
 .overlay {
@@ -617,6 +621,7 @@ dgpDemo.steps([
       <button type="button" class="chip num" data-n="50">50</button>
       <button type="button" class="chip num" data-n="999">הכול</button>
     </div>
+    <p class="hint" id="length-hint" hidden></p>
 
     <h2>מה אומרים כשמצליחים?</h2>
     <p class="hint">בכל הצלחה תופיע אחת מהן. לחצו על × כדי למחוק, או הוסיפו משלכם</p>
@@ -876,7 +881,8 @@ const GENERAL_QUESTIONS = [
 ];
 
 const SECONDS = 5;
-const COLORS = ['#3de7ff', '#b6ff3d', '#ff3d8b', '#ffc83d', '#a98bff', '#3dffb0', '#ff8a3d', '#5b9dff', '#ff6bd6', '#ffe14d'];
+const COLORS = ['#3de7ff', '#b6ff3d', '#ff3d8b', '#ffc83d', '#a98bff', '#3dffb0', '#ff8a3d', '#5b9dff', '#ff6bd6', '#ffe14d', '#7dffef', '#ff5f5f', '#c7a6ff', '#9dff8a', '#ffb3e6', '#ffd9a0'];
+const MAX_PLAYERS = 50; // colours repeat after 16; the first letter tells players apart
 const DEFAULT_CHEERS = ['יש!!', 'מעולה!', 'אלופים!', 'וואו!', 'בול!'];
 const SAVE_KEY = 'shalosh-shtaim-achat-screen-v5';
 const GAME_KEY = 'shalosh-shtaim-achat-screen-game-v2';
@@ -992,7 +998,7 @@ function renderSetupPlayers() {
     name.placeholder = namesOnly ? 'שם' : 'שם השחקן';
     name.maxLength = 12;
     name.value = player.name;
-    name.addEventListener('input', () => { player.name = name.value; badge.textContent = initial(player.name); saveSetup(); });
+    name.addEventListener('input', () => { player.name = name.value; badge.textContent = initial(player.name); saveSetup(); renderLengthHint(); });
 
     const gender = el('div', 'gender');
     [['m', 'בן'], ['f', 'בת']].forEach(([value, label]) => {
@@ -1025,7 +1031,17 @@ function renderSetupPlayers() {
     row.append(remove);
     box.appendChild(row);
   });
-  $('add-player').hidden = setup.players.length >= COLORS.length;
+  $('add-player').hidden = setup.players.length >= MAX_PLAYERS;
+  renderLengthHint();
+}
+
+// Many players and few questions: say so, so nobody is surprised they never got a turn.
+function renderLengthHint() {
+  const named = setup.players.filter(p => p.name.trim()).length;
+  const turns = isTeams() ? setup.teams : named;
+  const short = setup.count < 999 && turns > setup.count;
+  $('length-hint').hidden = !short;
+  if (short) $('length-hint').textContent = `שימו לב: יש ${turns} שחקנים ורק ${setup.count} שאלות, אז לא כולם יגיעו לענות. כדאי לבחור יותר שאלות או "הכול".`;
 }
 
 function renderTeams() {
@@ -1057,6 +1073,7 @@ function renderSetupOptions() {
   $('opt-custom').classList.toggle('on', setup.custom);
   $('own-box').hidden = !setup.custom;
   document.querySelectorAll('#length .chip').forEach(b => b.classList.toggle('on', Number(b.dataset.n) === setup.count));
+  renderLengthHint();
 }
 
 function saveSetup() {
@@ -1568,6 +1585,9 @@ function renderScores() {
     chip.title = p.name;
     box.appendChild(chip);
   });
+  box.classList.toggle('many', game.sides.length > 8);
+  const current = box.querySelector('.score.now');
+  if (current && game.sides.length > 8) current.scrollIntoView({ block: 'nearest', inline: 'center' });
 }
 
 function endGame() {
@@ -1627,7 +1647,13 @@ function fillRanking(box, title, entries, delay) {
   });
 }
 
-function renderRanking() { fillRanking($('ranking'), 'הדירוג האישי', teamPeople(), 0.9); }
+function renderRanking() {
+  const people = teamPeople();
+  if (people.length) { fillRanking($('ranking'), 'הדירוג האישי', people, 0.9); return; }
+  const solo = !game.sides.some(side => side.isTeam) && game.sides.length > 3;
+  fillRanking($('ranking'), 'כל השחקנים', solo ? game.sides : [], 0.9);
+  if (solo) $('rest').textContent = '';
+}
 
 // Between turns (the clock is not running): a look at the scores, then straight back to the same turn.
 function showStandings() {
